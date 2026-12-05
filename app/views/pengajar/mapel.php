@@ -84,6 +84,16 @@
     <div class="course-body">
       <h3>Pemrograman Web Native</h3>
       <div class="course-meta"><span>14 Materi</span><span>32 Siswa</span></div>
+      <div class="class-code-box">
+        <div class="class-code-info">
+          <span class="class-code-label">Kode Kelas</span>
+          <span class="badge badge-primary class-code-badge">WEB-A1B2</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-copy-code" data-copy-code="WEB-A1B2" aria-label="Salin kode kelas WEB-A1B2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Salin Kode</span>
+        </button>
+      </div>
       <div class="course-footer">
         <a href="index.php?page=pengajar/materi" class="btn btn-primary btn-sm">Materi</a>
         <a href="index.php?page=pengajar/tugas" class="btn btn-outline btn-sm">Tugas</a>
@@ -99,6 +109,16 @@
     <div class="course-body">
       <h3>Basis Data Relasional MySQL</h3>
       <div class="course-meta"><span>11 Materi</span><span>32 Siswa</span></div>
+      <div class="class-code-box">
+        <div class="class-code-info">
+          <span class="class-code-label">Kode Kelas</span>
+          <span class="badge badge-primary class-code-badge">DB-C3D4</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-copy-code" data-copy-code="DB-C3D4" aria-label="Salin kode kelas DB-C3D4">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Salin Kode</span>
+        </button>
+      </div>
       <div class="course-footer">
         <a href="index.php?page=pengajar/materi" class="btn btn-primary btn-sm">Materi</a>
         <a href="index.php?page=pengajar/tugas" class="btn btn-outline btn-sm">Tugas</a>
@@ -114,6 +134,16 @@
     <div class="course-body">
       <h3>Desain Antarmuka UI/UX</h3>
       <div class="course-meta"><span>9 Materi</span><span>30 Siswa</span></div>
+      <div class="class-code-box">
+        <div class="class-code-info">
+          <span class="class-code-label">Kode Kelas</span>
+          <span class="badge badge-primary class-code-badge">UIX-E5F6</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-copy-code" data-copy-code="UIX-E5F6" aria-label="Salin kode kelas UIX-E5F6">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Salin Kode</span>
+        </button>
+      </div>
       <div class="course-footer">
         <a href="index.php?page=pengajar/materi" class="btn btn-primary btn-sm">Materi</a>
         <a href="index.php?page=pengajar/tugas" class="btn btn-outline btn-sm">Tugas</a>
@@ -129,6 +159,16 @@
     <div class="course-body">
       <h3>Jaringan Komputer Dasar</h3>
       <div class="course-meta"><span>7 Materi</span><span>34 Siswa</span></div>
+      <div class="class-code-box">
+        <div class="class-code-info">
+          <span class="class-code-label">Kode Kelas</span>
+          <span class="badge badge-primary class-code-badge">NET-G7H8</span>
+        </div>
+        <button type="button" class="btn btn-outline btn-sm btn-copy-code" data-copy-code="NET-G7H8" aria-label="Salin kode kelas NET-G7H8">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span>Salin Kode</span>
+        </button>
+      </div>
       <div class="course-footer">
         <a href="index.php?page=pengajar/materi" class="btn btn-primary btn-sm">Materi</a>
         <a href="index.php?page=pengajar/tugas" class="btn btn-outline btn-sm">Tugas</a>

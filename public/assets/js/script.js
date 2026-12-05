@@ -119,4 +119,112 @@ document.addEventListener("DOMContentLoaded", () => {
       showToast(btn.getAttribute("data-demo-action"));
     });
   });
+
+  // 8. Generate / Regenerate Unique Class Code (Pengajar - tambah_mapel.php)
+  const generateClassCode = () => {
+    const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const alphaNum = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+    let prefix = "";
+    let suffix = "";
+    for (let i = 0; i < 3; i++) {
+      prefix += letters.charAt(Math.floor(Math.random() * letters.length));
+    }
+    for (let i = 0; i < 4; i++) {
+      suffix += alphaNum.charAt(Math.floor(Math.random() * alphaNum.length));
+    }
+    return prefix + "-" + suffix;
+  };
+
+  document.querySelectorAll("[data-regenerate-code]").forEach((btn) => {
+    const selector = btn.getAttribute("data-regenerate-code");
+    const targetInput = selector ? document.querySelector(selector) : null;
+    if (!targetInput) return;
+
+    // Generate kode acak unik saat halaman dimuat
+    targetInput.value = generateClassCode();
+
+    btn.addEventListener("click", () => {
+      const newCode = generateClassCode();
+      targetInput.value = newCode;
+      showToast("Kode kelas baru dibuat: " + newCode);
+    });
+  });
+
+  // 9. Copy Class Code to Clipboard (Pengajar - mapel.php)
+  const copyToClipboard = async (text) => {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const helper = document.createElement("textarea");
+    helper.value = text;
+    helper.setAttribute("readonly", "");
+    helper.style.position = "fixed";
+    helper.style.opacity = "0";
+    document.body.appendChild(helper);
+    helper.select();
+    document.execCommand("copy");
+    document.body.removeChild(helper);
+  };
+
+  document.querySelectorAll("[data-copy-code]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const code = btn.getAttribute("data-copy-code");
+      if (!code) return;
+      try {
+        await copyToClipboard(code);
+        const label = btn.querySelector("span");
+        const originalText = label ? label.textContent : "";
+        btn.classList.add("copied");
+        if (label) label.textContent = "Tersalin";
+        showToast("Kode kelas berhasil disalin");
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.classList.remove("copied");
+          if (label && originalText) label.textContent = originalText;
+        }, 1800);
+      } catch (err) {
+        showToast("Gagal menyalin kode kelas.");
+      }
+    });
+  });
+
+  // 10. Focus & Submit Join Class Form (Siswa - mapel.php)
+  const focusJoinClassBtn = document.getElementById("focusJoinClassBtn");
+  const joinClassPanel = document.getElementById("joinClassPanel");
+  const joinClassForm = document.getElementById("joinClassForm");
+  const joinCodeInput = document.getElementById("kode_kelas_gabung");
+
+  if (focusJoinClassBtn && joinClassPanel && joinCodeInput) {
+    focusJoinClassBtn.addEventListener("click", () => {
+      joinClassPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+      setTimeout(() => joinCodeInput.focus(), 200);
+    });
+  }
+
+  if (joinCodeInput) {
+    joinCodeInput.addEventListener("input", () => {
+      const start = joinCodeInput.selectionStart;
+      const end = joinCodeInput.selectionEnd;
+      joinCodeInput.value = joinCodeInput.value.toUpperCase();
+      if (typeof start === "number" && typeof end === "number") {
+        joinCodeInput.setSelectionRange(start, end);
+      }
+    });
+  }
+
+  if (joinClassForm && joinCodeInput) {
+    joinClassForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const code = joinCodeInput.value.trim().toUpperCase();
+      joinCodeInput.value = code;
+      if (!code) {
+        showToast("Silakan masukkan kode kelas terlebih dahulu.");
+        joinCodeInput.focus();
+        return;
+      }
+      showToast("Berhasil bergabung ke kelas dengan kode " + code + " (Mode Frontend)");
+      joinClassForm.reset();
+    });
+  }
 });

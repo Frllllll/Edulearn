@@ -91,6 +91,21 @@
         <input type="text" id="nama_mapel" name="nama_mapel" class="form-control" placeholder="Contoh: Pemrograman PHP Native" required>
       </div>
       <div class="form-group full">
+        <label for="kode_kelas">Kode Kelas (Otomatis)</label>
+        <div class="input-action-group">
+          <input type="text" id="kode_kelas" name="kode_kelas" class="form-control class-code-input" value="EDU-7X9K" readonly required>
+          <button type="button" id="regenerateClassCode" class="btn btn-outline" data-regenerate-code="#kode_kelas">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10" />
+              <polyline points="1 20 1 14 7 14" />
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" />
+            </svg>
+            <span>Acak Ulang</span>
+          </button>
+        </div>
+        <p class="form-hint">Bagikan kode kelas ini kepada siswa agar mereka dapat bergabung ke mata pelajaran Anda.</p>
+      </div>
+      <div class="form-group full">
         <label for="deskripsi">Deskripsi Singkat</label>
         <textarea id="deskripsi" name="deskripsi" class="form-control" placeholder="Jelaskan ruang lingkup materi yang akan dipelajari siswa..."></textarea>
       </div>
