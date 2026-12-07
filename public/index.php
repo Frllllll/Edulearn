@@ -9,6 +9,8 @@ $router = new Router();
 $router->add('home', 'HomeController', 'index');
 $router->add('login', 'AuthController', 'login');
 $router->add('auth/proses_login', 'AuthController', 'prosesLogin');
+$router->add('register', 'AuthController', 'register'); // BARU
+$router->add('auth/proses_register', 'AuthController', 'prosesRegister'); // BARU
 $router->add('logout', 'AuthController', 'logout');
 
 // Route Portal Pengajar

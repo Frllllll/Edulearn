@@ -16,6 +16,19 @@ class AuthController extends Controller
         $this->redirect('siswa/dashboard');
     }
 
+    // BARU: halaman daftar akun
+    public function register(): void
+    {
+        $this->view('auth/register');
+    }
+
+    // BARU
+    public function prosesRegister(): void
+    {
+        // TODO (Tahap Backend): Validasi input, password_hash(), simpan lewat Model User, lalu redirect ke login.
+        $this->redirect('login');
+    }
+
     public function logout(): void
     {
         // TODO (Tahap Backend): Tambahkan session_start(), session_unset(), session_destroy().
