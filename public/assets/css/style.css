@@ -340,7 +340,7 @@ textarea {
 .brand-logo {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 0;
   font-size: 21px;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -356,8 +356,9 @@ textarea {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  margin-right: 10px;
 }
-.brand-logo span {
+.brand-logo span:not(.brand-mark) {
   color: var(--primary);
 }
 
