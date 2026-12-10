@@ -18,7 +18,7 @@
   <div class="teacher-shell">
     <aside id="teacherSidebar" class="teacher-sidebar" aria-label="Navigasi Pengajar">
       <a href="index.php?page=pengajar/dashboard" class="sidebar-brand">
-        <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+        <span class="sidebar-logo-badge"><img src="assets/img/logo-edulearn.png" alt="EduLearn" class="sidebar-logo-img"></span>
         <div>
           <strong>EduLearn</strong>
           <span>Portal Pengajar</span>

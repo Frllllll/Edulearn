@@ -54,15 +54,23 @@
 }
 
 .auth-hero-icon {
-  width: 64px;
+  width: auto;
   height: 64px;
+  padding: 8px 14px;
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  color: #fff;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.18);
+}
+.auth-hero-logo-img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .auth-hero-title {
@@ -152,9 +160,10 @@
     top: 42%;
   }
   .auth-hero-icon {
-    width: 56px;
+    width: auto;
     height: 56px;
-    border-radius: 16px;
+    padding: 6px 12px;
+    border-radius: 14px;
   }
   .auth-hero-title {
     font-size: clamp(34px, 10.5vw, 46px);

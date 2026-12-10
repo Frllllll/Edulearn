@@ -33,11 +33,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="index.php?page=home" class="brand-logo">
-        <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-            <path d="M6 12v5c3 3 9 3 12 0v-5" />
-          </svg></span>
-        Edu<span>Learn</span>
+        <img src="assets/img/logo-edulearn.png" alt="EduLearn" class="brand-logo-img">
       </a>
 
       <nav id="mainNav" class="main-nav" aria-label="Navigasi utama">
@@ -374,12 +370,8 @@
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <a href="index.php?page=home" class="brand-logo" style="color: #fff; margin-bottom: 14px;">
-            <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                <path d="M6 12v5c3 3 9 3 12 0v-5" />
-              </svg></span>
-            Edu<span>Learn</span>
+          <a href="index.php?page=home" class="brand-logo brand-logo-pill" style="margin-bottom: 14px;">
+            <img src="assets/img/logo-edulearn.png" alt="EduLearn" class="brand-logo-img">
           </a>
           <p style="font-size: 14px; color: #94a3b8; max-width: 300px;">Platform e-learning untuk pengelolaan materi pembelajaran, penugasan, dan evaluasi siswa secara terpusat.</p>
         </div>

@@ -20,11 +20,8 @@
   <div class="auth-wrapper">
     <!-- Panel kiri: di desktop di sebelah kiri, di mobile tampil paling atas -->
     <aside class="auth-hero">
-      <span class="auth-hero-icon" aria-hidden="true">
-        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-          <path d="M6 12v5c3 3 9 3 12 0v-5" />
-        </svg>
+      <span class="auth-hero-icon">
+        <img src="assets/img/logo-edulearn.png" alt="EduLearn" class="auth-hero-logo-img">
       </span>
 
       <div class="auth-hero-body" data-enter>
@@ -44,11 +41,7 @@
     <main class="auth-form-panel" id="formMasuk">
       <div class="auth-box" data-enter>
         <a href="index.php?page=home" class="brand-logo" style="margin-bottom: 20px;">
-          <span class="brand-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-              <path d="M6 12v5c3 3 9 3 12 0v-5" />
-            </svg></span>
-          Edu<span>Learn</span>
+          <img src="assets/img/logo-edulearn.png" alt="EduLearn" class="brand-logo-img">
         </a>
         <h1>Masuk ke Akun</h1>
         <p class="subtitle">Masukkan email dan kata sandi akun pengajar atau siswa Anda.</p>
