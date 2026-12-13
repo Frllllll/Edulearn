@@ -3,22 +3,65 @@ class AuthController extends Controller
 {
     public function login(): void
     {
-        $this->view('auth/login');
+        if (isset($_SESSION['user'])) {
+            $target = $_SESSION['user']['role'] === 'pengajar'
+                ? 'pengajar/dashboard'
+                : 'siswa/dashboard';
+            $this->redirect($target);
+        }
+
+        $flash = $this->getFlash();
+        $this->view('auth/login', ['flash' => $flash]);
     }
 
     public function prosesLogin(): void
     {
-        // TODO (Tahap Backend): Validasi email & password via Model User, set session, lalu redirect sesuai role.
-        $role = $_POST['role_preview'] ?? 'siswa';
-        if ($role === 'pengajar') {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirect('login');
+        }
+
+        $email = trim($_POST['email'] ?? '');
+        $password = $_POST['password'] ?? '';
+
+        if ($email === '' || $password === '') {
+            $this->setFlash('error', 'Email dan kata sandi wajib diisi.');
+            $this->redirect('login');
+        }
+
+        $userModel = new User();
+        $user = $userModel->findByEmail($email);
+
+        if (!$user || !password_verify($password, $user['password'])) {
+            $this->setFlash('error', 'Email atau kata sandi yang Anda masukkan salah.');
+            $this->redirect('login');
+        }
+
+        $_SESSION['user'] = [
+            'id'     => $user['id'],
+            'nama'   => $user['nama'],
+            'email'  => $user['email'],
+            'role'   => $user['role'],
+            'avatar' => $user['avatar'],
+        ];
+
+        session_write_close();
+
+        if ($user['role'] === 'pengajar') {
             $this->redirect('pengajar/dashboard');
         }
+
         $this->redirect('siswa/dashboard');
     }
 
     public function logout(): void
     {
-        // TODO (Tahap Backend): Tambahkan session_start(), session_unset(), session_destroy().
+        $_SESSION = [];
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_destroy();
+        }
+        session_start();
+        $this->setFlash('success', 'Anda telah keluar dari sistem.');
+        session_write_close();
         $this->redirect('login');
     }
 }

@@ -49,8 +49,16 @@
         <h1>Masuk ke Akun</h1>
         <p class="subtitle">Masukkan email dan kata sandi akun pengajar atau siswa Anda.</p>
 
-        <!-- Action diarahkan ke auth/proses_login.php saat tahap backend -->
-        <form id="loginForm" action="index.php?page=auth/proses_login" method="POST">
+        <?php if (!empty($flash)): ?>
+          <div style="padding: 12px 14px; border-radius: 8px; margin-bottom: 18px; font-size: 13.5px; font-weight: 500;
+            background: <?= $flash['type'] === 'error' ? 'var(--danger-soft)' : 'var(--emerald-soft)' ?>;
+            color: <?= $flash['type'] === 'error' ? 'var(--danger)' : 'var(--emerald)' ?>;
+            border: 1px solid <?= $flash['type'] === 'error' ? '#fecaca' : '#a7f3d0' ?>;">
+            <?= htmlspecialchars($flash['message']) ?>
+          </div>
+        <?php endif; ?>
+
+        <form action="index.php?page=auth/proses_login" method="POST">
           <div class="form-group">
             <label for="email">Alamat Email</label>
             <input type="email" id="email" name="email" class="form-control" placeholder="nama@edulearn.example" required>
@@ -61,21 +69,14 @@
             <input type="password" id="password" name="password" class="form-control" placeholder="Masukkan kata sandi" required>
           </div>
 
-          <!-- Pilihan role khusus preview frontend, akan diganti cek database pada tahap backend -->
-          <div class="form-group">
-            <label for="role">Mode Preview Portal (Frontend)</label>
-            <select id="role" name="role_preview" class="form-control">
-              <option value="pengajar">Masuk ke Dashboard Pengajar
-
-              </option>
-              <option value="siswa">Masuk ke Dashboard Siswa
-
-              </option>
-            </select>
-          </div>
-
           <button type="submit" class="btn btn-primary btn-full">Masuk Sekarang</button>
         </form>
+
+        <div style="margin-top: 18px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 12.5px; color: var(--muted);">
+          <strong style="color: var(--navy); display: block; margin-bottom: 4px;">Akun Uji Coba (Sandi: <code>password</code>):</strong>
+          Pengajar: <code>budi@edulearn.example</code><br>
+          Siswa: <code>farel@edulearn.example</code>
+        </div>
 
         <p style="text-align: center; margin-top: 20px; font-size: 13px; color: var(--muted);">
           <a href="index.php?page=home" class="panel-link">&larr; Kembali ke Halaman Utama</a>
@@ -84,7 +85,7 @@
     </main>
   </div>
 
-  <script src="assets/js/script.js"></script>
+  <script src="assets/js/script.js?v2"></script>
 </body>
 
 </html>

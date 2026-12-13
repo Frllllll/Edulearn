@@ -1,6 +1,20 @@
 <?php
-// Model User (Superclass untuk Pengajar & Siswa — Tahap Backend)
 class User
 {
-    // TODO: Implementasi login(), logout(), getProfile() dengan PDO prepared statement
+    private PDO $db;
+
+    public function __construct()
+    {
+        $database = new Database();
+        $this->db = $database->getConnection();
+    }
+
+    public function findByEmail(string $email): ?array
+    {
+        $stmt = $this->db->prepare("SELECT * FROM users WHERE email = :email LIMIT 1");
+        $stmt->execute(['email' => $email]);
+        $user = $stmt->fetch();
+
+        return $user ?: null;
+    }
 }

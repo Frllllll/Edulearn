@@ -1,5 +1,4 @@
 <?php
-// Konfigurasi Koneksi Database MySQL (Laragon) — Siap diaktifkan pada tahap backend
 class Database
 {
     private string $host = 'localhost';
@@ -8,9 +7,22 @@ class Database
     private string $password = '';
     private ?PDO $conn = null;
 
-    public function getConnection(): ?PDO
+    public function getConnection(): PDO
     {
-        // TODO (Tahap Backend): Aktifkan koneksi PDO ke MySQL
+        if ($this->conn === null) {
+            try {
+                $dsn = "mysql:host={$this->host};dbname={$this->dbName};charset=utf8mb4";
+                $options = [
+                    PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                    PDO::ATTR_EMULATE_PREPARES   => false,
+                ];
+                $this->conn = new PDO($dsn, $this->username, $this->password, $options);
+            } catch (PDOException $e) {
+                die("Koneksi database gagal: " . htmlspecialchars($e->getMessage()));
+            }
+        }
+
         return $this->conn;
     }
 }

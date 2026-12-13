@@ -1,7 +1,10 @@
 <?php
+session_start();
+
 require_once __DIR__ . '/../config/Database.php';
 require_once __DIR__ . '/../app/core/Controller.php';
 require_once __DIR__ . '/../app/core/Router.php';
+require_once __DIR__ . '/../app/models/User.php';
 
 $router = new Router();
 

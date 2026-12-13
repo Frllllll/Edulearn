@@ -1,7 +1,10 @@
 <?php
 class PengajarController extends Controller
 {
-    // TODO (Tahap Backend): Tambahkan middleware cek login & role 'pengajar' di __construct()
+    public function __construct()
+    {
+        $this->requireRole('pengajar');
+    }
 
     public function dashboard(): void     { $this->view('pengajar/dashboard'); }
     public function mapel(): void         { $this->view('pengajar/mapel'); }

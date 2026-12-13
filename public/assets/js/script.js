@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (backdrop) backdrop.addEventListener("click", closeSidebar);
   }
 
-  // 3. Login Page Role Preview Router (Frontend Only)
+// 3. Login Page Role Preview Router (Frontend Only)
   const loginForm = document.getElementById("loginForm");
   if (loginForm) {
     loginForm.addEventListener("submit", (e) => {
@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     });
   }
-
+  
   // 4. Category / Status Filter Tabs (Landing, Materi, Tugas)
   const filterGroups = document.querySelectorAll("[data-filter-group]");
   filterGroups.forEach((group) => {
