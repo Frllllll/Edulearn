@@ -223,7 +223,9 @@ document.addEventListener("DOMContentLoaded", () => {
         joinCodeInput.focus();
         return;
       }
-      showToast("Berhasil bergabung ke kelas dengan kode " + code + " (Mode Frontend)");
+      showToast(
+        "Berhasil bergabung ke kelas dengan kode " + code + " (Mode Frontend)",
+      );
       joinClassForm.reset();
     });
   }
