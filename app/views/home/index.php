@@ -11,23 +11,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261214">
 </head>
 
 <body>
   <a class="skip-link" href="#main">Lewati ke konten utama</a>
-
-  <!-- Top Utility Bar -->
-  <div class="top-utility">
-    <div class="wrap top-utility-inner">
-      <div class="utility-group">
-        <span class="utility-item">Jl. HS. Ronggo Waluyo, Telukjambe Timur</span>
-        <span class="utility-item">halo@edulearn.example</span>
-        <span class="utility-item">Senin – Sabtu: 08.00 – 17.00 WIB</span>
-      </div>
-      <a href="index.php?page=login" class="utility-login">Masuk Akun</a>
-    </div>
-  </div>
 
   <!-- Main Sticky Navbar -->
   <header class="site-header">
@@ -39,25 +27,18 @@
       <nav id="mainNav" class="main-nav" aria-label="Navigasi utama">
         <a href="#beranda" class="active">Beranda</a>
         <a href="#tentang">Sistem Belajar</a>
-        <a href="#mapel">Mata Pelajaran</a>
+        <a href="#fitur">Fitur</a>
         <a href="index.php?page=pengajar/dashboard">Portal Pengajar</a>
         <a href="index.php?page=siswa/dashboard">Portal Siswa</a>
       </nav>
 
       <div class="header-actions">
-        <div class="header-search">
-          <input type="search" placeholder="Cari mata pelajaran..." aria-label="Cari mata pelajaran" data-search-target=".course-card">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
-        </div>
         <a href="index.php?page=login" class="btn btn-primary btn-sm">Masuk <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12" />
             <polyline points="12 5 19 12 12 19" />
           </svg></a>
         <button id="navToggle" class="mobile-menu-btn" aria-label="Buka menu navigasi" aria-expanded="false">
-          <svg width="22" height="22" viewBox="0 0 2a4 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="4" y1="6" x2="20" y2="6" />
             <line x1="4" y1="12" x2="20" y2="12" />
             <line x1="4" y1="18" x2="20" y2="18" />
@@ -93,7 +74,7 @@
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
               </svg></a>
-            <a href="#mapel" class="btn btn-dark">Lihat Mata Pelajaran <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <a href="#fitur" class="btn btn-dark">Lihat Fitur <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
               </svg></a>
@@ -216,148 +197,129 @@
       </div>
     </section>
 
-    <!-- Popular Courses / Mata Pelajaran Section -->
-    <section id="mapel" class="section-block">
+    <!-- Features Section -->
+    <section id="fitur" class="section-block">
       <div class="wrap">
         <div class="section-head-center">
-          <span class="eyebrow" style="justify-content: center;">Katalog Mata Pelajaran</span>
-          <h2 class="section-title">Mata Pelajaran Populer</h2>
-          <p class="section-desc" style="margin-bottom: 0;">Pilih kategori untuk melihat daftar kelas yang tersedia lengkap dengan materi dan evaluasi tugas.</p>
+          <span class="eyebrow" style="justify-content: center;">Fitur Utama Website</span>
+          <h2 class="section-title">Semua yang Anda Butuhkan untuk Belajar &amp; Mengajar</h2>
+          <p class="section-desc" style="margin-bottom: 0;">EduLearn menyediakan fitur terstruktur bagi pengajar dan siswa dalam mengelola kelas, materi, tugas, hingga penilaian.</p>
         </div>
 
-        <!-- Category Filter Tabs -->
-        <div class="category-tabs" data-filter-group=".course-card" role="tablist" aria-label="Filter kategori mata pelajaran">
-          <button type="button" class="cat-tab active" data-filter="all">
-            <span class="cat-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-              </svg></span>
-            <div>
-              <strong>Semua Mapel</strong>
-              <span>4 Mata Pelajaran</span>
+        <div class="cards-grid-3 features-grid">
+          <article class="feature-card card-lift">
+            <div class="feature-card-head">
+              <span class="kpi-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                  <polyline points="10 17 15 12 10 7" />
+                  <line x1="15" y1="12" x2="3" y2="12" />
+                </svg></span>
+              <span class="badge badge-primary">Pengajar &amp; Siswa</span>
             </div>
-          </button>
-          <button type="button" class="cat-tab" data-filter="web">
-            <span class="cat-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="23 7 16 12 23 17 23 7" />
-                <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-              </svg></span>
-            <div>
-              <strong>Pemrograman Web</strong>
-              <span>14 Materi</span>
+            <h3>Gabung Kelas via Kode Kelas</h3>
+            <div class="feature-explain-card">
+              <p>Pengajar otomatis mendapatkan kode unik saat membuat mata pelajaran, lalu siswa memasukkan kode tersebut untuk bergabung dan membuka akses materi serta tugas kelas.</p>
             </div>
-          </button>
-          <button type="button" class="cat-tab" data-filter="db">
-            <span class="cat-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
-                <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
-              </svg></span>
-            <div>
-              <strong>Basis Data</strong>
-              <span>11 Materi</span>
-            </div>
-          </button>
-          <button type="button" class="cat-tab" data-filter="uiux">
-            <span class="cat-tab-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="8" r="7" />
-                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88" />
-              </svg></span>
-            <div>
-              <strong>Desain &amp; Jaringan</strong>
-              <span>16 Materi</span>
-            </div>
-          </button>
-        </div>
-
-        <!-- 4-Column Course Cards -->
-        <div class="courses-grid">
-          <article class="course-card card-lift card-link" data-category="web">
-            <div class="course-thumb">
-              <img src="assets/img/course-web.png" alt="Sampul kelas Pemrograman Web Modern">
-              <span class="course-duration">14 Materi</span>
-            </div>
-            <div class="course-body">
-              <h3>Pemrograman Web Native HTML, CSS &amp; PHP</h3>
-              <div class="course-meta">
-                <span>6 Tugas Aktif</span>
-                <span>Tingkat Dasar</span>
-              </div>
-              <div class="course-footer">
-                <div class="instructor-chip">
-                  <img src="assets/img/avatar-guru.png" alt="Pak Budi Santoso" class="avatar-xs">
-                  <span>Pak Budi</span>
-                </div>
-                <a href="index.php?page=login" class="badge badge-primary">Akses</a>
-              </div>
+            <div class="feature-card-foot">
+              <span>Akses Kelas Terkontrol</span>
+              <a href="index.php?page=login">Coba Sekarang &rarr;</a>
             </div>
           </article>
 
-          <article class="course-card card-lift card-link" data-category="db">
-            <div class="course-thumb">
-              <img src="assets/img/course-db.png" alt="Sampul kelas Basis Data Relasional MySQL">
-              <span class="course-duration">11 Materi</span>
+          <article class="feature-card card-lift">
+            <div class="feature-card-head">
+              <span class="kpi-icon sky"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="23 7 16 12 23 17 23 7" />
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
+                </svg></span>
+              <span class="badge badge-sky">Materi Belajar</span>
             </div>
-            <div class="course-body">
-              <h3>Perancangan Basis Data &amp; Query MySQL</h3>
-              <div class="course-meta">
-                <span>5 Tugas Aktif</span>
-                <span>Tingkat Dasar</span>
-              </div>
-              <div class="course-footer">
-                <div class="instructor-chip">
-                  <img src="assets/img/avatar-guru.png" alt="Pak Budi Santoso" class="avatar-xs">
-                  <span>Pak Budi</span>
-                </div>
-                <a href="index.php?page=login" class="badge badge-primary">Akses</a>
-              </div>
+            <h3>Materi Multi-Format Terstruktur</h3>
+            <div class="feature-explain-card">
+              <p>Pengajar dapat membagikan materi dalam bentuk video, PDF, dokumen, presentasi, gambar, atau tautan yang disusun rapi per mata pelajaran agar mudah dipelajari siswa.</p>
+            </div>
+            <div class="feature-card-foot">
+              <span>Video, PDF &amp; Tautan</span>
+              <a href="index.php?page=login">Coba Sekarang &rarr;</a>
             </div>
           </article>
 
-          <article class="course-card card-lift card-link" data-category="uiux">
-            <div class="course-thumb">
-              <img src="assets/img/course-uiux.png" alt="Sampul kelas Desain Sistem dan Antarmuka">
-              <span class="course-duration">9 Materi</span>
+          <article class="feature-card card-lift">
+            <div class="feature-card-head">
+              <span class="kpi-icon amber"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                </svg></span>
+              <span class="badge badge-warning">Penugasan</span>
             </div>
-            <div class="course-body">
-              <h3>Desain Antarmuka UI/UX &amp; Layout Responsif</h3>
-              <div class="course-meta">
-                <span>4 Tugas Aktif</span>
-                <span>Menengah</span>
-              </div>
-              <div class="course-footer">
-                <div class="instructor-chip">
-                  <img src="assets/img/avatar-s1.png" alt="Bu Andini Rahma" class="avatar-xs">
-                  <span>Bu Andini</span>
-                </div>
-                <a href="index.php?page=login" class="badge badge-primary">Akses</a>
-              </div>
+            <h3>Kelola Tugas &amp; Tenggat Waktu</h3>
+            <div class="feature-explain-card">
+              <p>Pengajar dapat membuat tugas lengkap dengan lampiran soal dan batas waktu, sementara siswa memantau tugas aktif serta mengunggah file jawaban secara online.</p>
+            </div>
+            <div class="feature-card-foot">
+              <span>Pengumpulan Online</span>
+              <a href="index.php?page=login">Coba Sekarang &rarr;</a>
             </div>
           </article>
 
-          <article class="course-card card-lift card-link" data-category="uiux">
-            <div class="course-thumb">
-              <img src="assets/img/course-net.png" alt="Sampul kelas Jaringan Komputer Dasar">
-              <span class="course-duration">7 Materi</span>
+          <article class="feature-card card-lift">
+            <div class="feature-card-head">
+              <span class="kpi-icon emerald"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg></span>
+              <span class="badge badge-success">Evaluasi</span>
             </div>
-            <div class="course-body">
-              <h3>Fundamental Jaringan Komputer &amp; Routing</h3>
-              <div class="course-meta">
-                <span>4 Tugas Aktif</span>
-                <span>Menengah</span>
-              </div>
-              <div class="course-footer">
-                <div class="instructor-chip">
-                  <img src="assets/img/avatar-s3.png" alt="Pak Reza Pratama" class="avatar-xs">
-                  <span>Pak Reza</span>
-                </div>
-                <a href="index.php?page=login" class="badge badge-primary">Akses</a>
-              </div>
+            <h3>Pemeriksaan &amp; Riwayat Nilai</h3>
+            <div class="feature-explain-card">
+              <p>Pengajar dapat memeriksa file jawaban yang masuk dan memberikan nilai, sedangkan siswa langsung melihat status pengumpulan serta rekap nilai di halaman riwayat tugas.</p>
+            </div>
+            <div class="feature-card-foot">
+              <span>Rekap Nilai Transparan</span>
+              <a href="index.php?page=login">Coba Sekarang &rarr;</a>
+            </div>
+          </article>
+
+          <article class="feature-card card-lift">
+            <div class="feature-card-head">
+              <span class="kpi-icon blue"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" />
+                  <rect x="14" y="3" width="7" height="7" />
+                  <rect x="14" y="14" width="7" height="7" />
+                  <rect x="3" y="14" width="7" height="7" />
+                </svg></span>
+              <span class="badge badge-primary">Akses Terpisah</span>
+            </div>
+            <h3>Dashboard Pengajar &amp; Siswa</h3>
+            <div class="feature-explain-card">
+              <p>Setiap peran memiliki dashboard khusus dengan ringkasan statistik, aktivitas terbaru, progres belajar per mata pelajaran, dan daftar tugas mendekati tenggat.</p>
+            </div>
+            <div class="feature-card-foot">
+              <span>Ruang Kerja Terpisah</span>
+              <a href="index.php?page=login">Coba Sekarang &rarr;</a>
+            </div>
+          </article>
+
+          <article class="feature-card card-lift">
+            <div class="feature-card-head">
+              <span class="kpi-icon sky"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+                </svg></span>
+              <span class="badge badge-sky">Navigasi Cepat</span>
+            </div>
+            <h3>Filter Kategori &amp; Pencarian Portal</h3>
+            <div class="feature-explain-card">
+              <p>Di dalam portal pengajar maupun siswa, tersedia filter mata pelajaran, filter status tugas, serta pencarian cepat untuk menemukan materi atau pengumpulan siswa.</p>
+            </div>
+            <div class="feature-card-foot">
+              <span>Pencarian Real-Time</span>
+              <a href="index.php?page=login">Coba Sekarang &rarr;</a>
             </div>
           </article>
         </div>
 
         <div style="text-align: center; margin-top: 36px;">
-          <a href="index.php?page=login" class="btn btn-primary">Lihat Semua Mata Pelajaran <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <a href="index.php?page=login" class="btn btn-primary">Masuk &amp; Jelajahi Portal <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
             </svg></a>
@@ -379,7 +341,8 @@
           <h4>Akses Cepat</h4>
           <ul class="footer-links">
             <li><a href="index.php?page=home">Beranda</a></li>
-            <li><a href="#mapel">Mata Pelajaran</a></li>
+            <li><a href="#tentang">Sistem Belajar</a></li>
+            <li><a href="#fitur">Fitur</a></li>
             <li><a href="index.php?page=login">Masuk Akun</a></li>
           </ul>
         </div>

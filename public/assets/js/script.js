@@ -10,22 +10,74 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // 2. Teacher Sidebar Toggle (Mobile)
+  // 2. Teacher & Student Sidebar Toggle (Desktop & Mobile with Smooth Animation)
   const sidebarToggle = document.getElementById("sidebarToggle");
   const sidebar = document.getElementById("teacherSidebar");
   const backdrop = document.getElementById("sidebarBackdrop");
-  if (sidebarToggle && sidebar) {
-    const closeSidebar = () => {
+  const shell = document.querySelector(".teacher-shell");
+  if (sidebarToggle && sidebar && shell) {
+    const STORAGE_KEY = "edulearn_sidebar_collapsed";
+    const isMobile = () => window.matchMedia("(max-width: 960px)").matches;
+
+    const updateAria = () => {
+      const expanded = isMobile()
+        ? sidebar.classList.contains("open")
+        : !shell.classList.contains("sidebar-collapsed");
+      sidebarToggle.setAttribute("aria-expanded", String(expanded));
+      sidebarToggle.setAttribute(
+        "aria-label",
+        expanded ? "Sembunyikan menu sidebar" : "Tampilkan menu sidebar"
+      );
+      sidebarToggle.setAttribute(
+        "title",
+        expanded ? "Sembunyikan sidebar" : "Tampilkan sidebar"
+      );
+    };
+
+    try {
+      if (!isMobile() && localStorage.getItem(STORAGE_KEY) === "1") {
+        shell.classList.add("no-transition");
+        shell.classList.add("sidebar-collapsed");
+        shell.offsetHeight;
+        shell.classList.remove("no-transition");
+      }
+    } catch (e) {}
+    updateAria();
+
+    const closeMobileSidebar = () => {
       sidebar.classList.remove("open");
       if (backdrop) backdrop.classList.remove("show");
-      sidebarToggle.setAttribute("aria-expanded", "false");
+      updateAria();
     };
+
     sidebarToggle.addEventListener("click", () => {
-      const isOpen = sidebar.classList.toggle("open");
-      if (backdrop) backdrop.classList.toggle("show", isOpen);
-      sidebarToggle.setAttribute("aria-expanded", String(isOpen));
+      if (isMobile()) {
+        const isOpen = sidebar.classList.toggle("open");
+        if (backdrop) backdrop.classList.toggle("show", isOpen);
+        updateAria();
+      } else {
+        const isCollapsed = shell.classList.toggle("sidebar-collapsed");
+        try {
+          localStorage.setItem(STORAGE_KEY, isCollapsed ? "1" : "0");
+        } catch (e) {}
+        updateAria();
+      }
     });
-    if (backdrop) backdrop.addEventListener("click", closeSidebar);
+
+    if (backdrop) backdrop.addEventListener("click", closeMobileSidebar);
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isMobile() && sidebar.classList.contains("open")) {
+        closeMobileSidebar();
+      }
+    });
+
+    window.addEventListener("resize", () => {
+      if (!isMobile() && sidebar.classList.contains("open")) {
+        closeMobileSidebar();
+      }
+      updateAria();
+    });
   }
 
 // 3. Login Page Role Preview Router (Frontend Only)

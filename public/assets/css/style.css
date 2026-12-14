@@ -451,7 +451,7 @@ textarea {
 .landing-hero {
   background: linear-gradient(135deg, #f0f9ff 0%, #ffffff 55%, #eff6ff 100%);
   border-bottom: 1px solid var(--border);
-  min-height: calc(100vh - 118px);
+  min-height: calc(100vh - 76px);
   display: flex;
   align-items: center;
   padding: 48px 0 56px;
@@ -993,7 +993,7 @@ textarea.form-control {
   position: fixed;
   inset: 0 auto 0 0;
   z-index: 300;
-  transition: transform 0.24s ease;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .sidebar-brand {
   display: flex;
@@ -1088,6 +1088,35 @@ textarea.form-control {
   margin-left: 256px;
   padding: 24px 32px 48px;
   min-width: 0;
+  transition: margin-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.teacher-shell.no-transition .teacher-sidebar,
+.teacher-shell.no-transition .teacher-main {
+  transition: none !important;
+}
+.teacher-shell.sidebar-collapsed .teacher-sidebar {
+  transform: translateX(-100%);
+}
+.teacher-shell.sidebar-collapsed .teacher-main {
+  margin-left: 0;
+}
+.teacher-topbar #sidebarToggle {
+  display: inline-flex;
+  color: var(--navy);
+  border-radius: 12px;
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.16s ease;
+}
+.teacher-topbar #sidebarToggle:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+.teacher-topbar #sidebarToggle:active {
+  transform: scale(0.96);
 }
 
 .teacher-topbar {
@@ -1547,6 +1576,64 @@ tbody tr:hover {
   border-top: 1px solid var(--border);
 }
 
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 0;
+}
+.feature-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.feature-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.feature-card h3 {
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--navy);
+  margin: 0;
+}
+.feature-explain-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  flex: 1;
+}
+.feature-explain-card p {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+.feature-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.feature-card-foot a {
+  color: var(--primary);
+  font-weight: 700;
+}
+.feature-card-foot a:hover {
+  text-decoration: underline;
+}
+
 /* Progress Bars */
 .progress-list {
   display: grid;
@@ -1836,14 +1923,18 @@ tbody tr:hover {
 
 /* Sidebar Backdrop (Mobile) */
 .sidebar-backdrop {
-  display: none;
+  display: block;
   position: fixed;
   inset: 0;
   background: rgba(15, 23, 42, 0.45);
   z-index: 250;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.24s ease;
 }
 .sidebar-backdrop.show {
-  display: block;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 /* =========================================================
@@ -1901,13 +1992,13 @@ tbody tr:hover {
     max-width: 100%;
   }
 
-  .teacher-sidebar {
+  .teacher-shell .teacher-sidebar {
     transform: translateX(-100%);
   }
-  .teacher-sidebar.open {
+  .teacher-shell .teacher-sidebar.open {
     transform: translateX(0);
   }
-  .teacher-main {
+  .teacher-shell .teacher-main {
     margin-left: 0;
     padding: 20px 18px 40px;
   }
