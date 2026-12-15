@@ -18,7 +18,6 @@
   <a class="skip-link" href="#registerForm">Lewati ke formulir pendaftaran</a>
 
   <div class="auth-wrapper">
-    <!-- Panel kiri: di desktop di sebelah kiri, di mobile tampil paling atas -->
     <aside class="auth-hero">
       <span class="auth-hero-icon">
         <img src="assets/img/logo-edulearn.png" alt="EduLearn" class="auth-hero-logo-img">
@@ -46,8 +45,16 @@
         <h1>Daftar Akun</h1>
         <p class="subtitle">Isi data berikut untuk membuat akun pengajar atau siswa.</p>
 
-        <!-- Action diarahkan ke auth/proses_register saat tahap backend -->
-        <form id="registerForm" action="index.php?page=auth/proses_register" method="POST" data-demo-submit="Akun berhasil dibuat (Mode Frontend). Mengalihkan ke halaman masuk...">
+        <?php if (!empty($flash)): ?>
+          <div style="padding: 12px 14px; border-radius: 10px; margin-bottom: 16px; font-size: 13px; font-weight: 500;
+            background: <?= $flash['type'] === 'error' ? 'var(--danger-soft)' : 'var(--emerald-soft)' ?>;
+            color: <?= $flash['type'] === 'error' ? 'var(--danger)' : 'var(--emerald)' ?>;
+            border: 1px solid <?= $flash['type'] === 'error' ? '#fecaca' : '#a7f3d0' ?>;">
+            <?= htmlspecialchars($flash['message']) ?>
+          </div>
+        <?php endif; ?>
+
+        <form id="registerForm" action="index.php?page=auth/proses_register" method="POST">
           <div class="form-group">
             <label for="nama">Nama Lengkap</label>
             <input type="text" id="nama" name="nama" class="form-control" placeholder="Masukkan nama lengkap" autocomplete="name" required>
@@ -90,10 +97,7 @@
 
   <script src="assets/js/script.js"></script>
   <script>
-    // Frontend saja: cek kedua kata sandi sama, lalu pindah ke halaman masuk setelah pesan tampil.
-    // TODO (Tahap Backend): hapus script ini dan lakukan validasi di AuthController::prosesRegister().
     (function() {
-      var form = document.getElementById("registerForm");
       var pass = document.getElementById("password");
       var konfirmasi = document.getElementById("konfirmasi");
 
@@ -104,12 +108,6 @@
       }
       pass.addEventListener("input", cekKataSandi);
       konfirmasi.addEventListener("input", cekKataSandi);
-
-      form.addEventListener("submit", function() {
-        setTimeout(function() {
-          window.location.href = "index.php?page=login";
-        }, 1500);
-      });
     })();
   </script>
 </body>

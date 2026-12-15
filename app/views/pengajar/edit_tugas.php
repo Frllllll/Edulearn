@@ -34,6 +34,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Keluar</span></a>
       </div>
     </aside>
@@ -51,69 +52,83 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="3 tugas baru dikumpulkan siswa hari ini.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-guru.png" alt="Foto profil Pak Budi Santoso" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-guru.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Budi Santoso</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Pengajar') ?></strong>
               <span>Pengajar</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
       <main id="main">
-        
-<div class="welcome-row" data-enter>
-  <div>
-    <h1>Edit Tugas</h1>
-    <p>Ubah rincian tugas, batas waktu, atau ganti file lampiran soal.</p>
-  </div>
-  <a href="index.php?page=pengajar/tugas" class="btn btn-outline">&larr; Kembali ke Tugas</a>
-</div>
 
-<div class="panel" style="max-width: 780px;">
-  <form action="#" method="POST" enctype="multipart/form-data" data-demo-submit="Perubahan tugas berhasil disimpan (Mode Frontend).">
-    <div class="form-grid">
-      <div class="form-group">
-        <label for="id_mapel">Mata Pelajaran</label>
-        <select id="id_mapel" name="id_mapel" class="form-control" required>
-          <option value="1">Pemrograman Web Native</option>
-          <option value="2" selected>Basis Data Relasional MySQL</option>
-          <option value="3">Desain Antarmuka UI/UX</option>
-          <option value="4">Jaringan Komputer Dasar</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label for="deadline">Tenggat Waktu (Deadline)</label>
-        <input type="datetime-local" id="deadline" name="deadline" class="form-control" value="2026-11-26T23:59" required>
-      </div>
-      <div class="form-group full">
-        <label for="judul_tugas">Judul Tugas</label>
-        <input type="text" id="judul_tugas" name="judul_tugas" class="form-control" value="Latihan Query JOIN MySQL" required>
-      </div>
-      <div class="form-group full">
-        <label for="instruksi">Instruksi Tugas</label>
-        <textarea id="instruksi" name="instruksi" class="form-control" required>Kerjakan 5 soal INNER JOIN dan LEFT JOIN pada file terlampir, lalu kumpulkan dalam format PDF atau SQL.</textarea>
-      </div>
-      <div class="form-group full">
-        <label for="file_soal">Ganti Lampiran File Soal (Opsional)</label>
-        <div class="upload-zone">
-          <input type="file" id="file_soal" name="file_soal" accept=".pdf,.doc,.docx,.zip">
-          <p style="font-weight: 600; color: var(--navy);">Klik untuk mengganti file soal</p>
-          <p class="upload-filename" style="font-size: 13px; color: var(--muted); margin-top: 4px;">File saat ini: soal_join_mysql.pdf</p>
+        <div class="welcome-row" data-enter>
+          <div>
+            <h1>Edit Tugas</h1>
+            <p>Ubah rincian tugas, batas waktu, atau ganti file lampiran soal.</p>
+          </div>
+          <a href="index.php?page=pengajar/tugas" class="btn btn-outline">&larr; Kembali ke Tugas</a>
         </div>
-      </div>
-    </div>
-    <div style="display: flex; gap: 12px; justify-content: flex-end;">
-      <a href="index.php?page=pengajar/tugas" class="btn btn-outline">Batal</a>
-      <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-    </div>
-  </form>
-</div>
+
+        <?php if (!empty($flash)): ?>
+          <div style="max-width: 780px; padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-size: 14px; font-weight: 500;
+            background: <?= $flash['type'] === 'error' ? 'var(--danger-soft)' : 'var(--emerald-soft)' ?>;
+            color: <?= $flash['type'] === 'error' ? 'var(--danger)' : 'var(--emerald)' ?>;
+            border: 1px solid <?= $flash['type'] === 'error' ? '#fecaca' : '#a7f3d0' ?>;">
+            <?= htmlspecialchars($flash['message']) ?>
+          </div>
+        <?php endif; ?>
+
+        <?php
+          $deadlineValue = date('Y-m-d\TH:i', strtotime($tugas['deadline']));
+          $currentFileText = !empty($tugas['file_lampiran'])
+            ? 'File saat ini: ' . basename($tugas['file_lampiran'])
+            : 'Belum ada file soal terlampir';
+        ?>
+
+        <div class="panel" style="max-width: 780px;">
+          <form action="index.php?page=pengajar/proses_edit_tugas" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="id" value="<?= (int) $tugas['id'] ?>">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="id_mapel">Mata Pelajaran</label>
+                <select id="id_mapel" name="id_mapel" class="form-control" required>
+                  <?php foreach ($mapelList as $mp): ?>
+                    <option value="<?= (int) $mp['id'] ?>" <?= (int) $tugas['mapel_id'] === (int) $mp['id'] ? 'selected' : '' ?>>
+                      <?= htmlspecialchars($mp['kode_mapel'] . ' — ' . $mp['nama_mapel']) ?>
+                    </option>
+                  <?php endforeach; ?>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="deadline">Tenggat Waktu (Deadline)</label>
+                <input type="datetime-local" id="deadline" name="deadline" class="form-control" value="<?= htmlspecialchars($deadlineValue) ?>" required>
+              </div>
+              <div class="form-group full">
+                <label for="judul_tugas">Judul Tugas</label>
+                <input type="text" id="judul_tugas" name="judul_tugas" class="form-control" value="<?= htmlspecialchars($tugas['judul']) ?>" required>
+              </div>
+              <div class="form-group full">
+                <label for="instruksi">Instruksi Tugas</label>
+                <textarea id="instruksi" name="instruksi" class="form-control" required><?= htmlspecialchars($tugas['deskripsi'] ?? '') ?></textarea>
+              </div>
+              <div class="form-group full">
+                <label for="file_soal">Ganti Lampiran File Soal (Opsional)</label>
+                <div class="upload-zone">
+                  <input type="file" id="file_soal" name="file_soal" accept=".pdf,.doc,.docx,.zip">
+                  <p style="font-weight: 600; color: var(--navy);">Klik untuk mengganti file soal</p>
+                  <p class="upload-filename" style="font-size: 13px; color: var(--muted); margin-top: 4px;"><?= htmlspecialchars($currentFileText) ?></p>
+                </div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 12px; justify-content: flex-end;">
+              <a href="index.php?page=pengajar/tugas" class="btn btn-outline">Batal</a>
+              <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
+            </div>
+          </form>
+        </div>
 
       </main>
     </div>

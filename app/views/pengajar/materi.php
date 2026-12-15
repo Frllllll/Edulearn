@@ -34,6 +34,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Keluar</span></a>
       </div>
     </aside>
@@ -51,102 +52,99 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="3 tugas baru dikumpulkan siswa hari ini.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-guru.png" alt="Foto profil Pak Budi Santoso" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-guru.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Budi Santoso</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Pengajar') ?></strong>
               <span>Pengajar</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
       <main id="main">
-        
-<div class="welcome-row" data-enter>
-  <div>
-    <h1>Materi Pembelajaran</h1>
-    <p>Kelola materi dalam berbagai format yang dapat diakses siswa.</p>
-  </div>
-  <a href="index.php?page=pengajar/tambah_materi" class="btn btn-primary">+ Tambah Materi</a>
-</div>
 
-<div class="filter-bar" data-filter-group=".materi-row">
-  <button type="button" class="filter-pill active" data-filter="all">Semua Mapel</button>
-  <button type="button" class="filter-pill" data-filter="web">Pemrograman Web</button>
-  <button type="button" class="filter-pill" data-filter="db">Basis Data</button>
-  <button type="button" class="filter-pill" data-filter="uiux">Desain UI/UX</button>
-</div>
+        <div class="welcome-row" data-enter>
+          <div>
+            <h1>Materi Pembelajaran</h1>
+            <p>Kelola materi dalam berbagai format yang dapat diakses siswa.</p>
+          </div>
+          <a href="index.php?page=pengajar/tambah_materi<?= $selectedMapelId > 0 ? '&mapel_id=' . $selectedMapelId : '' ?>" class="btn btn-primary">+ Tambah Materi</a>
+        </div>
 
-<div class="panel">
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>Judul Materi</th>
-          <th>Mata Pelajaran</th>
-          <th>Jenis Materi</th>
-          <th>Tanggal Upload</th>
-          <th>Aksi</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr class="materi-row search-item" data-category="web">
-          <td><strong>01. Pengenalan Struktur HTML5 &amp; Semantik</strong></td>
-          <td><span class="badge badge-primary">Pemrograman Web</span></td>
-          <td>Video</td>
-          <td>18 Nov 2026</td>
-          <td>
-            <div style="display: flex; gap: 8px;">
-              <a href="index.php?page=pengajar/edit_materi" class="btn btn-outline btn-sm">Edit</a>
-              <button type="button" class="btn btn-danger-outline btn-sm" data-demo-action="Materi dihapus (Mode Frontend).">Hapus</button>
+        <?php if (!empty($flash)): ?>
+          <div style="padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; font-weight: 500;
+            background: <?= $flash['type'] === 'error' ? 'var(--danger-soft)' : 'var(--emerald-soft)' ?>;
+            color: <?= $flash['type'] === 'error' ? 'var(--danger)' : 'var(--emerald)' ?>;
+            border: 1px solid <?= $flash['type'] === 'error' ? '#fecaca' : '#a7f3d0' ?>;">
+            <?= htmlspecialchars($flash['message']) ?>
+          </div>
+        <?php endif; ?>
+
+        <div class="filter-bar" data-filter-group=".materi-row">
+          <button type="button" class="filter-pill <?= $selectedMapelId === 0 ? 'active' : '' ?>" data-filter="all">Semua Mapel</button>
+          <?php foreach ($mapelList as $mp): ?>
+            <button type="button" class="filter-pill <?= $selectedMapelId === (int) $mp['id'] ? 'active' : '' ?>" data-filter="mapel-<?= (int) $mp['id'] ?>">
+              <?= htmlspecialchars($mp['nama_mapel']) ?>
+            </button>
+          <?php endforeach; ?>
+        </div>
+
+        <div class="panel">
+          <?php if (empty($materiList)): ?>
+            <div style="text-align: center; padding: 40px 20px;">
+              <h3 style="color: var(--navy); margin-bottom: 8px;">Belum Ada Materi</h3>
+              <p style="color: var(--muted); margin-bottom: 18px;">Mulai bagikan materi dokumen, video, atau tautan referensi untuk siswa Anda.</p>
+              <a href="index.php?page=pengajar/tambah_materi" class="btn btn-primary">+ Tambah Materi</a>
             </div>
-          </td>
-        </tr>
-        <tr class="materi-row search-item" data-category="web">
-          <td><strong>02. Layout Modern CSS Grid &amp; Flexbox</strong></td>
-          <td><span class="badge badge-primary">Pemrograman Web</span></td>
-          <td>PDF</td>
-          <td>20 Nov 2026</td>
-          <td>
-            <div style="display: flex; gap: 8px;">
-              <a href="index.php?page=pengajar/edit_materi" class="btn btn-outline btn-sm">Edit</a>
-              <button type="button" class="btn btn-danger-outline btn-sm" data-demo-action="Materi dihapus (Mode Frontend).">Hapus</button>
+          <?php else: ?>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Judul Materi</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Jenis Materi</th>
+                    <th>Tanggal Upload</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($materiList as $mt): ?>
+                    <?php
+                      $isHiddenByQuery = ($selectedMapelId > 0 && (int) $mt['mapel_id'] !== $selectedMapelId);
+                      $jenisLabel = ucfirst($mt['tipe'] ?? 'dokumen');
+                    ?>
+                    <tr class="materi-row search-item" data-category="mapel-<?= (int) $mt['mapel_id'] ?>" style="<?= $isHiddenByQuery ? 'display: none;' : '' ?>">
+                      <td>
+                        <strong><?= htmlspecialchars($mt['judul']) ?></strong>
+                        <?php if (!empty($mt['file_atau_url'])): ?>
+                          <div style="margin-top: 4px; font-size: 12.5px;">
+                            <a href="<?= htmlspecialchars($mt['file_atau_url']) ?>" target="_blank" rel="noopener noreferrer" class="panel-link">
+                              Lihat Lampiran / Tautan &nearr;
+                            </a>
+                          </div>
+                        <?php endif; ?>
+                      </td>
+                      <td><span class="badge badge-primary"><?= htmlspecialchars($mt['nama_mapel']) ?></span></td>
+                      <td><?= htmlspecialchars($jenisLabel) ?></td>
+                      <td><?= date('d M Y', strtotime($mt['created_at'])) ?></td>
+                      <td>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                          <a href="index.php?page=pengajar/edit_materi&id=<?= (int) $mt['id'] ?>" class="btn btn-outline btn-sm">Edit</a>
+                          <form action="index.php?page=pengajar/hapus_materi" method="POST" style="margin: 0;" onsubmit="return confirm('Yakin ingin menghapus materi ini?');">
+                            <input type="hidden" name="id" value="<?= (int) $mt['id'] ?>">
+                            <button type="submit" class="btn btn-danger-outline btn-sm">Hapus</button>
+                          </form>
+                        </div>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
             </div>
-          </td>
-        </tr>
-        <tr class="materi-row search-item" data-category="db">
-          <td><strong>01. Perancangan ERD &amp; Relasi Antar Tabel</strong></td>
-          <td><span class="badge badge-sky">Basis Data</span></td>
-          <td>Dokumen</td>
-          <td>21 Nov 2026</td>
-          <td>
-            <div style="display: flex; gap: 8px;">
-              <a href="index.php?page=pengajar/edit_materi" class="btn btn-outline btn-sm">Edit</a>
-              <button type="button" class="btn btn-danger-outline btn-sm" data-demo-action="Materi dihapus (Mode Frontend).">Hapus</button>
-            </div>
-          </td>
-        </tr>
-        <tr class="materi-row search-item" data-category="uiux">
-          <td><strong>01. Prinsip Grid, Tipografi, dan Kontras</strong></td>
-          <td><span class="badge badge-success">Desain UI/UX</span></td>
-          <td>Presentasi</td>
-          <td>23 Nov 2026</td>
-          <td>
-            <div style="display: flex; gap: 8px;">
-              <a href="index.php?page=pengajar/edit_materi" class="btn btn-outline btn-sm">Edit</a>
-              <button type="button" class="btn btn-danger-outline btn-sm" data-demo-action="Materi dihapus (Mode Frontend).">Hapus</button>
-            </div>
-          </td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</div>
+          <?php endif; ?>
+        </div>
 
       </main>
     </div>

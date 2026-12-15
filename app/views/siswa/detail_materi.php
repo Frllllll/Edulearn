@@ -53,6 +53,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <polyline points="16 17 21 12 16 7" />
@@ -81,20 +82,13 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="2 tugas mendekati batas waktu pengumpulan.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-siswa.png" alt="Foto profil Moch Farel" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-siswa.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Moch Farel</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Siswa') ?></strong>
               <span>Siswa</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
@@ -110,31 +104,61 @@
 
         <div class="video-stage" data-enter>
           <div>
-            <!-- Tampilan ini mewakili pratinjau video; materi lain dapat berupa lampiran file. -->
-            <div class="player-box">
-              <img src="assets/img/course-web.png" alt="Pratinjau materi Layout Modern CSS Grid &amp; Flexbox">
-              <button type="button" class="play-overlay-btn" aria-label="Putar video materi" data-demo-action="Pemutar video akan terhubung ke file MP4 pada tahap backend.">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
-              </button>
-            </div>
+            <?php if (($materi['tipe'] ?? '') === 'video' && !empty($materi['file_atau_url'])): ?>
+              <div class="player-box" style="background: #0f172a;">
+                <video controls style="width: 100%; height: 100%; object-fit: contain;">
+                  <source src="<?= htmlspecialchars($materi['file_atau_url']) ?>">
+                  Browser Anda tidak mendukung pemutar video HTML5.
+                </video>
+              </div>
+            <?php else: ?>
+              <div class="player-box">
+                <img src="assets/img/<?= htmlspecialchars($materi['thumbnail'] ?: 'course-web.png') ?>" alt="<?= htmlspecialchars($materi['judul']) ?>">
+              </div>
+            <?php endif; ?>
 
             <div class="panel">
               <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
-                <span class="badge badge-primary">Pemrograman Web Native</span>
-                <span style="font-size: 13px; color: var(--muted);">Video &bull; Diunggah 20 Nov 2026</span>
+                <span class="badge badge-primary"><?= htmlspecialchars($materi['nama_mapel']) ?></span>
+                <span style="font-size: 13px; color: var(--muted);">
+                  <?= htmlspecialchars(ucfirst($materi['tipe'] ?? 'dokumen')) ?> &bull; Diunggah <?= date('d M Y', strtotime($materi['created_at'])) ?>
+                </span>
               </div>
-              <h2 style="font-size: 22px; color: var(--navy); margin-bottom: 12px;">02. Layout Modern CSS Grid &amp; Flexbox</h2>
-              <p style="color: var(--muted); font-size: 15px; margin-bottom: 20px;">Pada sesi ini kita mempelajari perbedaan utama antara CSS Flexbox (1 dimensi) dan CSS Grid (2 dimensi), serta cara membangun tampilan halaman yang responsif dari layar desktop hingga ponsel.</p>
+
+              <h2 style="font-size: 22px; color: var(--navy); margin-bottom: 12px;"><?= htmlspecialchars($materi['judul']) ?></h2>
+              <p style="color: var(--muted); font-size: 15px; margin-bottom: 20px; white-space: pre-line;">
+                <?= htmlspecialchars($materi['konten'] ?: 'Simak materi pembelajaran ini dan kerjakan tugas terkait pada mata pelajaran ini.') ?>
+              </p>
+
+              <?php if (!empty($materi['file_atau_url'])): ?>
+                <div class="activity-item" style="margin-bottom: 20px; background: var(--bg);">
+                  <div class="activity-user">
+                    <span class="kpi-icon blue" style="width: 42px; height: 42px;">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                      </svg>
+                    </span>
+                    <div>
+                      <strong><?= htmlspecialchars(basename($materi['file_atau_url'])) ?></strong>
+                      <span>Lampiran / Tautan Materi</span>
+                    </div>
+                  </div>
+                  <a href="<?= htmlspecialchars($materi['file_atau_url']) ?>" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                    Buka Materi &nearr;
+                  </a>
+                </div>
+              <?php endif; ?>
 
               <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
                 <div class="instructor-chip">
-                  <img src="assets/img/avatar-guru.png" alt="Pak Budi Santoso" class="avatar-sm">
+                  <img src="assets/img/<?= htmlspecialchars($materi['avatar_pengajar'] ?: 'avatar-guru.png') ?>" alt="<?= htmlspecialchars($materi['nama_pengajar']) ?>" class="avatar-sm">
                   <div>
-                    <strong style="display: block;">Budi Santoso</strong>
-                    <span style="font-size: 12px; color: var(--muted);">Pengajar Pemrograman Web</span>
+                    <strong style="display: block;"><?= htmlspecialchars($materi['nama_pengajar']) ?></strong>
+                    <span style="font-size: 12px; color: var(--muted);">Pengajar <?= htmlspecialchars($materi['nama_mapel']) ?></span>
                   </div>
                 </div>
-                <a href="index.php?page=siswa/detail_tugas" class="btn btn-primary">Kerjakan Tugas Terkait</a>
+                <a href="index.php?page=siswa/tugas&mapel_id=<?= (int) $materi['mapel_id'] ?>" class="btn btn-primary">Lihat Tugas Mapel Ini</a>
               </div>
             </div>
           </div>
@@ -144,31 +168,21 @@
               <h3>Daftar Materi Mapel Ini</h3>
             </div>
             <div class="activity-list">
-              <a href="index.php?page=siswa/detail_materi" class="activity-item card-lift">
-                <div>
-                  <strong>01. Struktur HTML5 &amp; Semantik</strong>
-                  <span style="display: block; font-size: 12px; color: var(--muted);">18:40 &bull; Selesai</span>
-                </div>
-                <span class="badge badge-success">✓</span>
-              </a>
-              <a href="index.php?page=siswa/detail_materi" class="activity-item" style="border-color: var(--primary); background: var(--primary-soft);">
-                <div>
-                  <strong style="color: var(--primary);">02. CSS Grid &amp; Flexbox</strong>
-                  <span style="display: block; font-size: 12px; color: var(--muted);">24:15 &bull; Sedang Diputar</span>
-                </div>
-              </a>
-              <a href="index.php?page=siswa/detail_materi" class="activity-item card-lift">
-                <div>
-                  <strong>03. Form Validasi JavaScript</strong>
-                  <span style="display: block; font-size: 12px; color: var(--muted);">19:30</span>
-                </div>
-              </a>
-              <a href="index.php?page=siswa/detail_materi" class="activity-item card-lift">
-                <div>
-                  <strong>04. Dasar PHP Native &amp; Session</strong>
-                  <span style="display: block; font-size: 12px; color: var(--muted);">26:05</span>
-                </div>
-              </a>
+              <?php foreach ($playlist as $idx => $item): ?>
+                <?php $isCurrent = ((int) $item['id'] === (int) $materi['id']); ?>
+                <a href="index.php?page=siswa/detail_materi&id=<?= (int) $item['id'] ?>"
+                   class="activity-item <?= $isCurrent ? '' : 'card-lift' ?>"
+                   style="<?= $isCurrent ? 'border-color: var(--primary); background: var(--primary-soft);' : '' ?>">
+                  <div>
+                    <strong style="<?= $isCurrent ? 'color: var(--primary);' : '' ?>">
+                      <?= str_pad((string) ($idx + 1), 2, '0', STR_PAD_LEFT) ?>. <?= htmlspecialchars($item['judul']) ?>
+                    </strong>
+                    <span style="display: block; font-size: 12px; color: var(--muted);">
+                      <?= htmlspecialchars(ucfirst($item['tipe'])) ?><?= $isCurrent ? ' &bull; Sedang Dibuka' : '' ?>
+                    </span>
+                  </div>
+                </a>
+              <?php endforeach; ?>
             </div>
           </aside>
         </div>

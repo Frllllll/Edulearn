@@ -53,6 +53,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <polyline points="16 17 21 12 16 7" />
@@ -81,24 +82,18 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="2 tugas mendekati batas waktu pengumpulan.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-siswa.png" alt="Foto profil Moch Farel" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-siswa.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Moch Farel</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Siswa') ?></strong>
               <span>Siswa</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
       <main id="main">
+        <?php $sudahKumpul = !empty($tugas['submission_id']); ?>
 
         <div class="welcome-row" data-enter>
           <div>
@@ -110,34 +105,54 @@
 
         <div class="panel" style="max-width: 820px;" data-enter>
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
-            <span class="badge badge-sky">Basis Data Relasional MySQL</span>
-            <span class="badge badge-warning">Tenggat: 26 Nov 2026, 23:59 WIB</span>
+            <span class="badge badge-sky"><?= htmlspecialchars($tugas['nama_mapel']) ?></span>
+            <span class="badge badge-warning">Tenggat: <?= date('d M Y, H:i', strtotime($tugas['deadline'])) ?> WIB</span>
           </div>
 
-          <h2 style="font-size: 24px; color: var(--navy); margin-bottom: 14px;">Latihan Query JOIN MySQL</h2>
-          <p style="color: var(--muted); font-size: 15px; margin-bottom: 22px;">Unduh file soal di bawah ini, lalu kerjakan 5 studi kasus query <code>INNER JOIN</code> dan <code>LEFT JOIN</code> menggunakan database yang telah dipelajari di kelas. Unggah hasil pekerjaan dalam format PDF atau SQL sebelum tenggat waktu.</p>
+          <h2 style="font-size: 24px; color: var(--navy); margin-bottom: 14px;"><?= htmlspecialchars($tugas['judul']) ?></h2>
+          <p style="color: var(--muted); font-size: 15px; margin-bottom: 22px; white-space: pre-line;"><?= htmlspecialchars($tugas['deskripsi'] ?? '') ?></p>
 
-          <div class="activity-item" style="margin-bottom: 24px; background: var(--bg);">
-            <div class="activity-user">
-              <span class="kpi-icon blue" style="width: 42px; height: 42px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                </svg></span>
-              <div>
-                <strong>soal_join_mysql.pdf</strong>
-                <span>Lampiran soal dari Pak Budi Santoso &bull; 420 KB</span>
+          <?php if (!empty($tugas['file_lampiran'])): ?>
+            <div class="activity-item" style="margin-bottom: 24px; background: var(--bg);">
+              <div class="activity-user">
+                <span class="kpi-icon blue" style="width: 42px; height: 42px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                  </svg></span>
+                <div>
+                  <strong><?= htmlspecialchars(basename($tugas['file_lampiran'])) ?></strong>
+                  <span>Lampiran soal dari <?= htmlspecialchars($tugas['nama_pengajar']) ?></span>
+                </div>
               </div>
+              <a href="<?= htmlspecialchars($tugas['file_lampiran']) ?>" target="_blank" rel="noopener noreferrer" download class="btn btn-outline btn-sm">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg> Unduh Soal
+              </a>
             </div>
-            <a href="#" class="btn btn-outline btn-sm" data-demo-action="Mengunduh lampiran soal_join_mysql.pdf (Mode Frontend)."><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                <polyline points="7 10 12 15 17 10" />
-                <line x1="12" y1="15" x2="12" y2="3" />
-              </svg> Unduh Soal</a>
-          </div>
+          <?php endif; ?>
 
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding-top: 18px; border-top: 1px solid var(--border);">
-            <span style="font-size: 14px; color: var(--muted);">Status: <strong style="color: var(--amber);">Belum Dikumpulkan</strong></span>
-            <a href="index.php?page=siswa/kumpulkan_tugas" class="btn btn-primary">Kumpulkan Jawaban &rarr;</a>
+            <span style="font-size: 14px; color: var(--muted);">
+              Status:
+              <?php if (!$sudahKumpul): ?>
+                <strong style="color: var(--amber);">Belum Dikumpulkan</strong>
+              <?php elseif ($tugas['submission_status'] === 'dinilai'): ?>
+                <strong style="color: var(--emerald);">Sudah Dinilai (<?= (int) $tugas['submission_nilai'] ?> / 100)</strong>
+              <?php else: ?>
+                <strong style="color: var(--primary);">Sudah Dikumpulkan (<?= htmlspecialchars(basename($tugas['file_jawaban'])) ?>)</strong>
+              <?php endif; ?>
+            </span>
+
+            <?php if (($tugas['submission_status'] ?? '') === 'dinilai'): ?>
+              <a href="index.php?page=siswa/riwayat_tugas" class="btn btn-outline">Lihat Riwayat Tugas</a>
+            <?php else: ?>
+              <a href="index.php?page=siswa/kumpulkan_tugas&id=<?= (int) $tugas['id'] ?>" class="btn btn-primary">
+                <?= $sudahKumpul ? 'Perbarui Jawaban' : 'Kumpulkan Jawaban' ?> &rarr;
+              </a>
+            <?php endif; ?>
           </div>
         </div>
 

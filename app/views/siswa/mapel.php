@@ -53,6 +53,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <polyline points="16 17 21 12 16 7" />
@@ -81,20 +82,13 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="2 tugas mendekati batas waktu pengumpulan.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-siswa.png" alt="Foto profil Moch Farel" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-siswa.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Moch Farel</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Siswa') ?></strong>
               <span>Siswa</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
@@ -107,6 +101,15 @@
           </div>
           <button type="button" id="focusJoinClassBtn" class="btn btn-primary">+ Gabung Kelas</button>
         </div>
+
+        <?php if (!empty($flash)): ?>
+          <div style="padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; font-weight: 500;
+            background: <?= $flash['type'] === 'error' ? 'var(--danger-soft)' : 'var(--emerald-soft)' ?>;
+            color: <?= $flash['type'] === 'error' ? 'var(--danger)' : 'var(--emerald)' ?>;
+            border: 1px solid <?= $flash['type'] === 'error' ? '#fecaca' : '#a7f3d0' ?>;">
+            <?= htmlspecialchars($flash['message']) ?>
+          </div>
+        <?php endif; ?>
 
         <section id="joinClassPanel" class="panel join-class-panel" aria-labelledby="joinClassHeading">
           <div class="join-class-copy">
@@ -125,7 +128,7 @@
             </div>
           </div>
 
-          <form id="joinClassForm" class="join-class-form" action="#" method="POST" novalidate>
+          <form class="join-class-form" action="index.php?page=siswa/gabung_kelas" method="POST">
             <div class="join-input-wrap">
               <label for="kode_kelas_gabung" class="skip-link">Masukkan Kode Kelas</label>
               <input type="text" id="kode_kelas_gabung" name="kode_kelas" class="form-control class-code-input" placeholder="Masukkan Kode Kelas (Contoh: WEB-A1B2)" autocomplete="off" maxlength="12" required>
@@ -139,7 +142,7 @@
             <div>
               <h2 id="followedClassesHeading" style="font-size: 20px;">Kelas yang Diikuti</h2>
             </div>
-            <span class="badge badge-sky">4 Kelas Aktif</span>
+            <span class="badge badge-sky"><?= count($mapelList) ?> Kelas Aktif</span>
           </div>
 
           <div class="info-notice" role="note">
@@ -151,107 +154,49 @@
             <span>Materi, tugas, dan riwayat nilai yang tampil di portal Anda berasal dari kelas yang sudah diikuti.</span>
           </div>
 
-          <div class="courses-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
-            <article class="course-card card-lift search-item">
-              <div class="course-thumb">
-                <img src="assets/img/course-web.png" alt="Sampul Pemrograman Web">
-                <span class="course-duration">75% Selesai</span>
-              </div>
-              <div class="course-body">
-                <div class="course-code-tag-row">
-                  <span class="badge badge-primary">Kode: WEB-A1B2</span>
-                </div>
-                <h3>Pemrograman Web Native</h3>
-                <div class="instructor-chip" style="margin-bottom: 12px;">
-                  <img src="assets/img/avatar-guru.png" alt="Foto profil Pak Budi Santoso" class="avatar-xs">
-                  <span>Pak Budi Santoso</span>
-                </div>
-                <div class="course-meta"><span>14 Materi</span><span>2 Tugas Aktif</span></div>
-                <div class="progress-track" style="margin-bottom: 16px;">
-                  <div class="progress-fill" style="width: 75%;"></div>
-                </div>
-                <div class="course-footer">
-                  <a href="index.php?page=siswa/materi" class="btn btn-primary btn-sm">Buka Materi</a>
-                  <a href="index.php?page=siswa/tugas" class="btn btn-outline btn-sm">Tugas</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="course-card card-lift search-item">
-              <div class="course-thumb">
-                <img src="assets/img/course-db.png" alt="Sampul Basis Data MySQL">
-                <span class="course-duration">90% Selesai</span>
-              </div>
-              <div class="course-body">
-                <div class="course-code-tag-row">
-                  <span class="badge badge-primary">Kode: DB-C3D4</span>
-                </div>
-                <h3>Basis Data Relasional MySQL</h3>
-                <div class="instructor-chip" style="margin-bottom: 12px;">
-                  <img src="assets/img/avatar-guru.png" alt="Foto profil Pak Budi Santoso" class="avatar-xs">
-                  <span>Pak Budi Santoso</span>
-                </div>
-                <div class="course-meta"><span>11 Materi</span><span>1 Tugas Aktif</span></div>
-                <div class="progress-track" style="margin-bottom: 16px;">
-                  <div class="progress-fill" style="width: 90%;"></div>
-                </div>
-                <div class="course-footer">
-                  <a href="index.php?page=siswa/materi" class="btn btn-primary btn-sm">Buka Materi</a>
-                  <a href="index.php?page=siswa/tugas" class="btn btn-outline btn-sm">Tugas</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="course-card card-lift search-item">
-              <div class="course-thumb">
-                <img src="assets/img/course-uiux.png" alt="Sampul Desain UI/UX">
-                <span class="course-duration">50% Selesai</span>
-              </div>
-              <div class="course-body">
-                <div class="course-code-tag-row">
-                  <span class="badge badge-primary">Kode: UIX-E5F6</span>
-                </div>
-                <h3>Desain Antarmuka UI/UX</h3>
-                <div class="instructor-chip" style="margin-bottom: 12px;">
-                  <img src="assets/img/avatar-s1.png" alt="Foto profil Bu Andini" class="avatar-xs">
-                  <span>Bu Andini</span>
-                </div>
-                <div class="course-meta"><span>9 Materi</span><span>1 Tugas Aktif</span></div>
-                <div class="progress-track" style="margin-bottom: 16px;">
-                  <div class="progress-fill" style="width: 50%;"></div>
-                </div>
-                <div class="course-footer">
-                  <a href="index.php?page=siswa/materi" class="btn btn-primary btn-sm">Buka Materi</a>
-                  <a href="index.php?page=siswa/tugas" class="btn btn-outline btn-sm">Tugas</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="course-card card-lift search-item">
-              <div class="course-thumb">
-                <img src="assets/img/course-net.png" alt="Sampul Jaringan Komputer">
-                <span class="course-duration">35% Selesai</span>
-              </div>
-              <div class="course-body">
-                <div class="course-code-tag-row">
-                  <span class="badge badge-primary">Kode: NET-G7H8</span>
-                </div>
-                <h3>Jaringan Komputer Dasar</h3>
-                <div class="instructor-chip" style="margin-bottom: 12px;">
-                  <img src="assets/img/avatar-s3.png" alt="Foto profil Pak Hendra" class="avatar-xs">
-                  <span>Pak Hendra</span>
-                </div>
-                <div class="course-meta"><span>7 Materi</span><span>1 Tugas Aktif</span></div>
-                <div class="progress-track" style="margin-bottom: 16px;">
-                  <div class="progress-fill" style="width: 35%;"></div>
-                </div>
-                <div class="course-footer">
-                  <a href="index.php?page=siswa/materi" class="btn btn-primary btn-sm">Buka Materi</a>
-                  <a href="index.php?page=siswa/tugas" class="btn btn-outline btn-sm">Tugas</a>
-                </div>
-              </div>
-            </article>
-          </div>
+          <?php if (empty($mapelList)): ?>
+            <div class="panel" style="text-align: center; padding: 42px 20px;">
+              <h3 style="color: var(--navy); margin-bottom: 8px;">Belum Mengikuti Kelas</h3>
+              <p style="color: var(--muted);">Masukkan kode kelas dari pengajar pada kolom di atas untuk bergabung ke kelas pertama Anda.</p>
+            </div>
+          <?php else: ?>
+            <div class="courses-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+              <?php foreach ($mapelList as $mp): ?>
+                <?php
+                  $totalT = (int) $mp['total_tugas'];
+                  $selesaiT = (int) $mp['tugas_selesai'];
+                  $persen = $totalT > 0 ? (int) round(($selesaiT / $totalT) * 100) : 100;
+                ?>
+                <article class="course-card card-lift search-item">
+                  <div class="course-thumb">
+                    <img src="assets/img/<?= htmlspecialchars($mp['thumbnail'] ?: 'course-web.png') ?>" alt="Sampul <?= htmlspecialchars($mp['nama_mapel']) ?>">
+                    <span class="course-duration"><?= $persen ?>% Selesai</span>
+                  </div>
+                  <div class="course-body">
+                    <div class="course-code-tag-row">
+                      <span class="badge badge-primary">Kode: <?= htmlspecialchars($mp['kode_kelas']) ?></span>
+                    </div>
+                    <h3><?= htmlspecialchars($mp['nama_mapel']) ?></h3>
+                    <div class="instructor-chip" style="margin-bottom: 12px;">
+                      <img src="assets/img/<?= htmlspecialchars($mp['avatar_pengajar'] ?: 'avatar-guru.png') ?>" alt="<?= htmlspecialchars($mp['nama_pengajar']) ?>" class="avatar-xs">
+                      <span><?= htmlspecialchars($mp['nama_pengajar']) ?></span>
+                    </div>
+                    <div class="course-meta">
+                      <span><?= (int) $mp['total_materi'] ?> Materi</span>
+                      <span><?= (int) $mp['total_tugas'] ?> Tugas</span>
+                    </div>
+                    <div class="progress-track" style="margin-bottom: 16px;">
+                      <div class="progress-fill" style="width: <?= $persen ?>%;"></div>
+                    </div>
+                    <div class="course-footer">
+                      <a href="index.php?page=siswa/materi&mapel_id=<?= (int) $mp['id'] ?>" class="btn btn-primary btn-sm">Buka Materi</a>
+                      <a href="index.php?page=siswa/tugas&mapel_id=<?= (int) $mp['id'] ?>" class="btn btn-outline btn-sm">Tugas</a>
+                    </div>
+                  </div>
+                </article>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
         </section>
 
       </main>

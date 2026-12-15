@@ -53,6 +53,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <polyline points="16 17 21 12 16 7" />
@@ -81,20 +82,13 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="3 tugas baru dikumpulkan siswa hari ini.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-guru.png" alt="Foto profil Pak Budi Santoso" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-guru.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Budi Santoso</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Pengajar') ?></strong>
               <span>Pengajar</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
@@ -105,64 +99,81 @@
             <h1>Kelola Tugas</h1>
             <p>Buat, ubah, dan pantau pengumpulan tugas dari seluruh mata pelajaran.</p>
           </div>
-          <a href="index.php?page=pengajar/tambah_tugas" class="btn btn-primary">+ Buat Tugas Baru</a>
+          <a href="index.php?page=pengajar/tambah_tugas<?= $selectedMapelId > 0 ? '&mapel_id=' . $selectedMapelId : '' ?>" class="btn btn-primary">+ Buat Tugas Baru</a>
+        </div>
+
+        <?php if (!empty($flash)): ?>
+          <div style="padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; font-weight: 500;
+            background: <?= $flash['type'] === 'error' ? 'var(--danger-soft)' : 'var(--emerald-soft)' ?>;
+            color: <?= $flash['type'] === 'error' ? 'var(--danger)' : 'var(--emerald)' ?>;
+            border: 1px solid <?= $flash['type'] === 'error' ? '#fecaca' : '#a7f3d0' ?>;">
+            <?= htmlspecialchars($flash['message']) ?>
+          </div>
+        <?php endif; ?>
+
+        <div class="filter-bar" data-filter-group=".tugas-row">
+          <button type="button" class="filter-pill <?= $selectedMapelId === 0 ? 'active' : '' ?>" data-filter="all">Semua Mapel</button>
+          <?php foreach ($mapelList as $mp): ?>
+            <button type="button" class="filter-pill <?= $selectedMapelId === (int) $mp['id'] ? 'active' : '' ?>" data-filter="mapel-<?= (int) $mp['id'] ?>">
+              <?= htmlspecialchars($mp['nama_mapel']) ?>
+            </button>
+          <?php endforeach; ?>
         </div>
 
         <div class="panel">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Judul Tugas</th>
-                  <th>Mata Pelajaran</th>
-                  <th>Deadline</th>
-                  <th>Pengumpulan</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="search-item">
-                  <td><strong>Latihan Query JOIN MySQL</strong></td>
-                  <td><span class="badge badge-sky">Basis Data</span></td>
-                  <td>26 Nov 2026, 23:59</td>
-                  <td><span class="badge badge-primary">24 / 32 Siswa</span></td>
-                  <td>
-                    <div style="display: flex; gap: 8px;">
-                      <a href="index.php?page=pengajar/pengumpulan" class="btn btn-primary btn-sm">Jawaban</a>
-                      <a href="index.php?page=pengajar/edit_tugas" class="btn btn-outline btn-sm">Edit</a>
-                      <button type="button" class="btn btn-danger-outline btn-sm" data-demo-action="Tugas dihapus (Mode Frontend).">Hapus</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr class="search-item">
-                  <td><strong>Layout Responsif Flexbox &amp; Grid</strong></td>
-                  <td><span class="badge badge-primary">Pemrograman Web</span></td>
-                  <td>29 Nov 2026, 23:59</td>
-                  <td><span class="badge badge-warning">19 / 32 Siswa</span></td>
-                  <td>
-                    <div style="display: flex; gap: 8px;">
-                      <a href="index.php?page=pengajar/pengumpulan" class="btn btn-primary btn-sm">Jawaban</a>
-                      <a href="index.php?page=pengajar/edit_tugas" class="btn btn-outline btn-sm">Edit</a>
-                      <button type="button" class="btn btn-danger-outline btn-sm" data-demo-action="Tugas dihapus (Mode Frontend).">Hapus</button>
-                    </div>
-                  </td>
-                </tr>
-                <tr class="search-item">
-                  <td><strong>Wireframe Aplikasi E-Learning</strong></td>
-                  <td><span class="badge badge-success">Desain UI/UX</span></td>
-                  <td>02 Des 2026, 23:59</td>
-                  <td><span class="badge badge-warning">14 / 30 Siswa</span></td>
-                  <td>
-                    <div style="display: flex; gap: 8px;">
-                      <a href="index.php?page=pengajar/pengumpulan" class="btn btn-primary btn-sm">Jawaban</a>
-                      <a href="index.php?page=pengajar/edit_tugas" class="btn btn-outline btn-sm">Edit</a>
-                      <button type="button" class="btn btn-danger-outline btn-sm" data-demo-action="Tugas dihapus (Mode Frontend).">Hapus</button>
-                    </div>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <?php if (empty($tugasList)): ?>
+            <div style="text-align: center; padding: 40px 20px;">
+              <h3 style="color: var(--navy); margin-bottom: 8px;">Belum Ada Tugas</h3>
+              <p style="color: var(--muted); margin-bottom: 18px;">Buat tugas pertama untuk menguji pemahaman siswa pada mata pelajaran Anda.</p>
+              <a href="index.php?page=pengajar/tambah_tugas" class="btn btn-primary">+ Buat Tugas Baru</a>
+            </div>
+          <?php else: ?>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Judul Tugas</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Deadline</th>
+                    <th>Pengumpulan</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($tugasList as $tg): ?>
+                    <?php
+                      $isHiddenByQuery = ($selectedMapelId > 0 && (int) $tg['mapel_id'] !== $selectedMapelId);
+                    ?>
+                    <tr class="tugas-row search-item" data-category="mapel-<?= (int) $tg['mapel_id'] ?>" style="<?= $isHiddenByQuery ? 'display: none;' : '' ?>">
+                      <td>
+                        <strong><?= htmlspecialchars($tg['judul']) ?></strong>
+                        <?php if (!empty($tg['file_lampiran'])): ?>
+                          <div style="margin-top: 4px; font-size: 12.5px;">
+                            <a href="<?= htmlspecialchars($tg['file_lampiran']) ?>" target="_blank" rel="noopener noreferrer" class="panel-link">
+                              Lihat File Soal &nearr;
+                            </a>
+                          </div>
+                        <?php endif; ?>
+                      </td>
+                      <td><span class="badge badge-sky"><?= htmlspecialchars($tg['nama_mapel']) ?></span></td>
+                      <td><?= date('d M Y, H:i', strtotime($tg['deadline'])) ?></td>
+                      <td><span class="badge badge-primary"><?= (int) $tg['total_kumpul'] ?> / <?= (int) $tg['total_siswa'] ?> Siswa</span></td>
+                      <td>
+                        <div style="display: flex; gap: 8px; align-items: center;">
+                          <a href="index.php?page=pengajar/pengumpulan&tugas_id=<?= (int) $tg['id'] ?>" class="btn btn-primary btn-sm">Jawaban</a>
+                          <a href="index.php?page=pengajar/edit_tugas&id=<?= (int) $tg['id'] ?>" class="btn btn-outline btn-sm">Edit</a>
+                          <form action="index.php?page=pengajar/hapus_tugas" method="POST" style="margin: 0;" onsubmit="return confirm('Yakin ingin menghapus tugas ini?');">
+                            <input type="hidden" name="id" value="<?= (int) $tg['id'] ?>">
+                            <button type="submit" class="btn btn-danger-outline btn-sm">Hapus</button>
+                          </form>
+                        </div>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          <?php endif; ?>
         </div>
 
       </main>

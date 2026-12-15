@@ -53,6 +53,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <polyline points="16 17 21 12 16 7" />
@@ -81,20 +82,13 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="2 tugas mendekati batas waktu pengumpulan.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-siswa.png" alt="Foto profil Moch Farel" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-siswa.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Moch Farel</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Siswa') ?></strong>
               <span>Siswa</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
@@ -108,47 +102,67 @@
           <a href="index.php?page=siswa/tugas" class="btn btn-primary">Lihat Tugas Aktif</a>
         </div>
 
-        <div class="panel">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Judul Tugas</th>
-                  <th>Mata Pelajaran</th>
-                  <th>Waktu Kumpul</th>
-                  <th>File Terkirim</th>
-                  <th>Status</th>
-                  <th>Nilai</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="search-item">
-                  <td><strong>Wireframe Aplikasi E-Learning</strong></td>
-                  <td><span class="badge badge-success">Desain UI/UX</span></td>
-                  <td>19 Nov 2026, 15:10</td>
-                  <td>farel_wireframe.pdf</td>
-                  <td><span class="badge badge-success">Sudah Dinilai</span></td>
-                  <td><strong style="font-size: 16px; color: var(--emerald);">92</strong></td>
-                </tr>
-                <tr class="search-item">
-                  <td><strong>Struktur Semantik HTML5</strong></td>
-                  <td><span class="badge badge-primary">Pemrograman Web</span></td>
-                  <td>14 Nov 2026, 20:42</td>
-                  <td>farel_html5_semantik.zip</td>
-                  <td><span class="badge badge-success">Sudah Dinilai</span></td>
-                  <td><strong style="font-size: 16px; color: var(--emerald);">88</strong></td>
-                </tr>
-                <tr class="search-item">
-                  <td><strong>Normalisasi Tabel 1NF – 3NF</strong></td>
-                  <td><span class="badge badge-sky">Basis Data</span></td>
-                  <td>10 Nov 2026, 18:05</td>
-                  <td>farel_normalisasi.pdf</td>
-                  <td><span class="badge badge-success">Sudah Dinilai</span></td>
-                  <td><strong style="font-size: 16px; color: var(--emerald);">95</strong></td>
-                </tr>
-              </tbody>
-            </table>
+        <?php if (!empty($flash)): ?>
+          <div style="padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; font-weight: 500;
+            background: <?= $flash['type'] === 'error' ? 'var(--danger-soft)' : 'var(--emerald-soft)' ?>;
+            color: <?= $flash['type'] === 'error' ? 'var(--danger)' : 'var(--emerald)' ?>;
+            border: 1px solid <?= $flash['type'] === 'error' ? '#fecaca' : '#a7f3d0' ?>;">
+            <?= htmlspecialchars($flash['message']) ?>
           </div>
+        <?php endif; ?>
+
+        <div class="panel">
+          <?php if (empty($riwayatList)): ?>
+            <div style="text-align: center; padding: 40px 20px;">
+              <h3 style="color: var(--navy); margin-bottom: 8px;">Belum Ada Riwayat Pengumpulan</h3>
+              <p style="color: var(--muted); margin-bottom: 18px;">Tugas yang sudah Anda kumpulkan akan tercatat di halaman ini.</p>
+              <a href="index.php?page=siswa/tugas" class="btn btn-primary">Lihat Daftar Tugas</a>
+            </div>
+          <?php else: ?>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Judul Tugas</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Waktu Kumpul</th>
+                    <th>File Terkirim</th>
+                    <th>Status</th>
+                    <th>Nilai</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($riwayatList as $rw): ?>
+                    <?php $isGraded = ($rw['status'] === 'dinilai'); ?>
+                    <tr class="search-item">
+                      <td><strong><?= htmlspecialchars($rw['judul_tugas']) ?></strong></td>
+                      <td><span class="badge badge-primary"><?= htmlspecialchars($rw['nama_mapel']) ?></span></td>
+                      <td><?= date('d M Y, H:i', strtotime($rw['submitted_at'])) ?></td>
+                      <td>
+                        <a href="<?= htmlspecialchars($rw['file_jawaban']) ?>" target="_blank" rel="noopener noreferrer" class="panel-link">
+                          <?= htmlspecialchars(basename($rw['file_jawaban'])) ?> &nearr;
+                        </a>
+                      </td>
+                      <td>
+                        <?php if ($isGraded): ?>
+                          <span class="badge badge-success">Sudah Dinilai</span>
+                        <?php else: ?>
+                          <span class="badge badge-warning">Menunggu Nilai</span>
+                        <?php endif; ?>
+                      </td>
+                      <td>
+                        <?php if ($isGraded): ?>
+                          <strong style="font-size: 16px; color: var(--emerald);"><?= (int) $rw['nilai'] ?></strong>
+                        <?php else: ?>
+                          <span style="color: var(--muted);">-</span>
+                        <?php endif; ?>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          <?php endif; ?>
         </div>
 
       </main>

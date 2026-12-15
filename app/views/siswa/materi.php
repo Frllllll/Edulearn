@@ -53,6 +53,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <polyline points="16 17 21 12 16 7" />
@@ -81,20 +82,13 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="2 tugas mendekati batas waktu pengumpulan.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-siswa.png" alt="Foto profil Moch Farel" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-siswa.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Moch Farel</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Siswa') ?></strong>
               <span>Siswa</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
@@ -109,85 +103,46 @@
         </div>
 
         <div class="filter-bar" data-filter-group=".materi-item">
-          <button type="button" class="filter-pill active" data-filter="all">Semua Mapel</button>
-          <button type="button" class="filter-pill" data-filter="web">Pemrograman Web</button>
-          <button type="button" class="filter-pill" data-filter="db">Basis Data</button>
-          <button type="button" class="filter-pill" data-filter="uiux">Desain UI/UX</button>
+          <button type="button" class="filter-pill <?= $selectedMapelId === 0 ? 'active' : '' ?>" data-filter="all">Semua Mapel</button>
+          <?php foreach ($mapelList as $mp): ?>
+            <button type="button" class="filter-pill <?= $selectedMapelId === (int) $mp['id'] ? 'active' : '' ?>" data-filter="mapel-<?= (int) $mp['id'] ?>">
+              <?= htmlspecialchars($mp['nama_mapel']) ?>
+            </button>
+          <?php endforeach; ?>
         </div>
 
-        <div class="courses-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
-          <article class="course-card card-lift materi-item search-item" data-category="web">
-            <div class="course-thumb">
-              <img src="assets/img/course-web.png" alt="Materi HTML5 Semantik">
-              <span class="course-duration">Video</span>
-            </div>
-            <div class="course-body">
-              <span class="badge badge-primary" style="align-self: flex-start; margin-bottom: 8px;">Pemrograman Web</span>
-              <h3>01. Pengenalan Struktur HTML5 &amp; Semantik</h3>
-              <div class="course-footer" style="margin-top: 14px;">
-                <div class="instructor-chip">
-                  <img src="assets/img/avatar-guru.png" alt="Pak Budi" class="avatar-xs">
-                  <span>Pak Budi</span>
+        <?php if (empty($materiList)): ?>
+          <div class="panel" style="text-align: center; padding: 42px 20px;">
+            <h3 style="color: var(--navy); margin-bottom: 8px;">Belum Ada Materi Tersedia</h3>
+            <p style="color: var(--muted); margin-bottom: 18px;">Pastikan Anda sudah bergabung ke kelas menggunakan kode kelas dari pengajar.</p>
+            <a href="index.php?page=siswa/mapel" class="btn btn-primary">+ Gabung Kelas</a>
+          </div>
+        <?php else: ?>
+          <div class="courses-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+            <?php foreach ($materiList as $mt): ?>
+              <?php
+                $isHiddenByQuery = ($selectedMapelId > 0 && (int) $mt['mapel_id'] !== $selectedMapelId);
+              ?>
+              <article class="course-card card-lift materi-item search-item" data-category="mapel-<?= (int) $mt['mapel_id'] ?>" style="<?= $isHiddenByQuery ? 'display: none;' : '' ?>">
+                <div class="course-thumb">
+                  <img src="assets/img/<?= htmlspecialchars($mt['thumbnail'] ?: 'course-web.png') ?>" alt="<?= htmlspecialchars($mt['judul']) ?>">
+                  <span class="course-duration"><?= htmlspecialchars(ucfirst($mt['tipe'] ?? 'dokumen')) ?></span>
                 </div>
-                <a href="index.php?page=siswa/detail_materi" class="btn btn-primary btn-sm">Buka Materi</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="course-card card-lift materi-item search-item" data-category="web">
-            <div class="course-thumb">
-              <img src="assets/img/course-web.png" alt="Materi CSS Grid dan Flexbox">
-              <span class="course-duration">PDF</span>
-            </div>
-            <div class="course-body">
-              <span class="badge badge-primary" style="align-self: flex-start; margin-bottom: 8px;">Pemrograman Web</span>
-              <h3>02. Layout Modern CSS Grid &amp; Flexbox</h3>
-              <div class="course-footer" style="margin-top: 14px;">
-                <div class="instructor-chip">
-                  <img src="assets/img/avatar-guru.png" alt="Pak Budi" class="avatar-xs">
-                  <span>Pak Budi</span>
+                <div class="course-body">
+                  <span class="badge badge-primary" style="align-self: flex-start; margin-bottom: 8px;"><?= htmlspecialchars($mt['nama_mapel']) ?></span>
+                  <h3><?= htmlspecialchars($mt['judul']) ?></h3>
+                  <div class="course-footer" style="margin-top: 14px;">
+                    <div class="instructor-chip">
+                      <img src="assets/img/<?= htmlspecialchars($mt['avatar_pengajar'] ?: 'avatar-guru.png') ?>" alt="<?= htmlspecialchars($mt['nama_pengajar']) ?>" class="avatar-xs">
+                      <span><?= htmlspecialchars($mt['nama_pengajar']) ?></span>
+                    </div>
+                    <a href="index.php?page=siswa/detail_materi&id=<?= (int) $mt['id'] ?>" class="btn btn-primary btn-sm">Buka Materi</a>
+                  </div>
                 </div>
-                <a href="index.php?page=siswa/detail_materi" class="btn btn-primary btn-sm">Buka Materi</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="course-card card-lift materi-item search-item" data-category="db">
-            <div class="course-thumb">
-              <img src="assets/img/course-db.png" alt="Materi Relasi Tabel MySQL">
-              <span class="course-duration">Dokumen</span>
-            </div>
-            <div class="course-body">
-              <span class="badge badge-sky" style="align-self: flex-start; margin-bottom: 8px;">Basis Data</span>
-              <h3>01. Perancangan ERD &amp; Relasi Antar Tabel</h3>
-              <div class="course-footer" style="margin-top: 14px;">
-                <div class="instructor-chip">
-                  <img src="assets/img/avatar-guru.png" alt="Pak Budi" class="avatar-xs">
-                  <span>Pak Budi</span>
-                </div>
-                <a href="index.php?page=siswa/detail_materi" class="btn btn-primary btn-sm">Buka Materi</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="course-card card-lift materi-item search-item" data-category="uiux">
-            <div class="course-thumb">
-              <img src="assets/img/course-uiux.png" alt="Materi Prinsip Grid UI/UX">
-              <span class="course-duration">Presentasi</span>
-            </div>
-            <div class="course-body">
-              <span class="badge badge-success" style="align-self: flex-start; margin-bottom: 8px;">Desain UI/UX</span>
-              <h3>01. Prinsip Grid, Tipografi, dan Kontras</h3>
-              <div class="course-footer" style="margin-top: 14px;">
-                <div class="instructor-chip">
-                  <img src="assets/img/avatar-s1.png" alt="Bu Andini" class="avatar-xs">
-                  <span>Bu Andini</span>
-                </div>
-                <a href="index.php?page=siswa/detail_materi" class="btn btn-primary btn-sm">Buka Materi</a>
-              </div>
-            </div>
-          </article>
-        </div>
+              </article>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
 
       </main>
     </div>

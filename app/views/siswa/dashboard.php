@@ -53,6 +53,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <polyline points="16 17 21 12 16 7" />
@@ -81,29 +82,28 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="2 tugas mendekati batas waktu pengumpulan.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-siswa.png" alt="Foto profil Moch Farel" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-siswa.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Moch Farel</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Siswa') ?></strong>
               <span>Siswa</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
       <main id="main">
+        <?php
+          $namaLengkap = $_SESSION['user']['nama'] ?? 'Siswa';
+          $rataNilaiText = $stats['rata_nilai'] !== null
+            ? str_replace('.', ',', (string) $stats['rata_nilai'])
+            : '-';
+        ?>
 
         <section class="welcome-row" data-enter>
           <div>
-            <h1>Selamat Datang kembali, Farel!</h1>
-            <p>Ada 3 materi baru dan 2 tugas aktif yang menunggu diselesaikan minggu ini.</p>
+            <h1>Selamat Datang kembali, <?= htmlspecialchars($namaLengkap) ?>!</h1>
+            <p>Anda tergabung di <?= (int) $stats['total_kelas'] ?> kelas dengan <?= (int) $stats['tugas_aktif'] ?> tugas aktif yang menunggu diselesaikan.</p>
           </div>
           <div class="quick-actions">
             <a href="index.php?page=siswa/mapel" class="quick-action-card">
@@ -114,7 +114,7 @@
               </svg>
               <span>+ Gabung Kelas</span>
             </a>
-            <a href="index.php?page=siswa/detail_materi" class="quick-action-card">
+            <a href="index.php?page=siswa/materi" class="quick-action-card">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="5 3 19 12 5 21 5 3" />
               </svg>
@@ -139,7 +139,7 @@
                 </svg></div>
               <div>
                 <div class="kpi-label">Kelas Diikuti</div>
-                <div class="kpi-value">4</div>
+                <div class="kpi-value"><?= (int) $stats['total_kelas'] ?></div>
               </div>
             </div>
             <div class="kpi-trend">Akses via kode kelas aktif</div>
@@ -151,11 +151,11 @@
                   <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
                 </svg></div>
               <div>
-                <div class="kpi-label">Poin Belajar</div>
-                <div class="kpi-value">850</div>
+                <div class="kpi-label">Materi Tersedia</div>
+                <div class="kpi-value"><?= (int) $stats['total_materi'] ?></div>
               </div>
             </div>
-            <div class="kpi-trend">+50 Poin minggu ini</div>
+            <div class="kpi-trend">Dari seluruh kelas diikuti</div>
           </article>
 
           <article class="kpi-card card-lift">
@@ -166,10 +166,10 @@
                 </svg></div>
               <div>
                 <div class="kpi-label">Tugas Aktif</div>
-                <div class="kpi-value">2</div>
+                <div class="kpi-value"><?= (int) $stats['tugas_aktif'] ?></div>
               </div>
             </div>
-            <div class="kpi-trend" style="color: var(--amber);">Perlu segera dikumpulkan</div>
+            <div class="kpi-trend" style="color: var(--amber);"><?= (int) $stats['tugas_aktif'] > 0 ? 'Perlu segera dikumpulkan' : 'Semua tugas selesai' ?></div>
           </article>
 
           <article class="kpi-card card-lift">
@@ -180,10 +180,10 @@
                 </svg></div>
               <div>
                 <div class="kpi-label">Rata-rata Nilai</div>
-                <div class="kpi-value">91,7</div>
+                <div class="kpi-value"><?= htmlspecialchars($rataNilaiText) ?></div>
               </div>
             </div>
-            <div class="kpi-trend">3 Tugas sudah dinilai</div>
+            <div class="kpi-trend"><?= (int) $stats['total_dinilai'] ?> Tugas sudah dinilai</div>
           </article>
         </section>
 
@@ -194,7 +194,7 @@
               </svg></span>
             <div>
               <h2>Target Belajar Hari Ini</h2>
-              <p>Pelajari materi <strong>CSS Grid &amp; Flexbox</strong> dan unggah jawaban tugas Basis Data sebelum 26 Nov.</p>
+              <p>Gunakan kode kelas dari pengajar pada menu <strong>Mata Pelajaran</strong> untuk membuka materi dan tugas kelas Anda.</p>
             </div>
           </div>
           <a href="index.php?page=siswa/tugas" class="btn btn-emerald">Lihat Tugas Aktif</a>
@@ -206,44 +206,28 @@
               <h2>Progres Belajar Anda</h2>
               <a href="index.php?page=siswa/mapel" class="panel-link">Detail Mapel</a>
             </div>
-            <div class="progress-list">
-              <div>
-                <div class="progress-row-head">
-                  <span>Pemrograman Web Native</span>
-                  <span style="color: var(--primary);">75%</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: 75%;"></div>
-                </div>
+            <?php if (empty($mapelList)): ?>
+              <p style="color: var(--muted); font-size: 14px;">Belum ada kelas yang diikuti. Klik <strong>+ Gabung Kelas</strong> untuk memasukkan kode kelas.</p>
+            <?php else: ?>
+              <div class="progress-list">
+                <?php foreach ($mapelList as $mp): ?>
+                  <?php
+                    $totalT = (int) $mp['total_tugas'];
+                    $selesaiT = (int) $mp['tugas_selesai'];
+                    $persen = $totalT > 0 ? (int) round(($selesaiT / $totalT) * 100) : 100;
+                  ?>
+                  <div>
+                    <div class="progress-row-head">
+                      <span><?= htmlspecialchars($mp['nama_mapel']) ?></span>
+                      <span style="color: var(--primary);"><?= $persen ?>%</span>
+                    </div>
+                    <div class="progress-track">
+                      <div class="progress-fill" style="width: <?= $persen ?>%;"></div>
+                    </div>
+                  </div>
+                <?php endforeach; ?>
               </div>
-              <div>
-                <div class="progress-row-head">
-                  <span>Basis Data Relasional MySQL</span>
-                  <span style="color: var(--primary);">90%</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: 90%;"></div>
-                </div>
-              </div>
-              <div>
-                <div class="progress-row-head">
-                  <span>Desain Antarmuka UI/UX</span>
-                  <span style="color: var(--primary);">50%</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: 50%;"></div>
-                </div>
-              </div>
-              <div>
-                <div class="progress-row-head">
-                  <span>Jaringan Komputer Dasar</span>
-                  <span style="color: var(--primary);">35%</span>
-                </div>
-                <div class="progress-track">
-                  <div class="progress-fill" style="width: 35%;"></div>
-                </div>
-              </div>
-            </div>
+            <?php endif; ?>
           </div>
 
           <div class="panel">
@@ -251,34 +235,36 @@
               <h2>Tugas Mendekati Deadline</h2>
               <a href="index.php?page=siswa/tugas" class="panel-link">Semua Tugas</a>
             </div>
-            <div class="schedule-list">
-              <div class="schedule-item search-item">
-                <div class="schedule-time">26 Nov<br>23:59</div>
-                <div class="schedule-info">
-                  <strong>Latihan Query JOIN MySQL</strong>
-                  <span>Basis Data Relasional MySQL &bull; Belum Dikumpulkan</span>
-                </div>
-                <a href="index.php?page=siswa/detail_tugas" class="btn btn-primary btn-sm">Kerjakan</a>
+            <?php if (empty($tugasList)): ?>
+              <p style="color: var(--muted); font-size: 14px;">Belum ada tugas aktif pada kelas yang Anda ikuti.</p>
+            <?php else: ?>
+              <div class="schedule-list">
+                <?php foreach ($tugasList as $tg): ?>
+                  <?php $sudahKumpul = !empty($tg['submission_id']); ?>
+                  <div class="schedule-item search-item">
+                    <div class="schedule-time"><?= date('d M', strtotime($tg['deadline'])) ?><br><?= date('H:i', strtotime($tg['deadline'])) ?></div>
+                    <div class="schedule-info">
+                      <strong><?= htmlspecialchars($tg['judul']) ?></strong>
+                      <span>
+                        <?= htmlspecialchars($tg['nama_mapel']) ?> &bull;
+                        <?php if (!$sudahKumpul): ?>
+                          Belum Dikumpulkan
+                        <?php elseif ($tg['submission_status'] === 'dinilai'): ?>
+                          Nilai: <?= (int) $tg['submission_nilai'] ?>
+                        <?php else: ?>
+                          Menunggu Penilaian
+                        <?php endif; ?>
+                      </span>
+                    </div>
+                    <?php if ($tg['submission_status'] === 'dinilai'): ?>
+                      <a href="index.php?page=siswa/riwayat_tugas" class="btn btn-outline btn-sm">Riwayat</a>
+                    <?php else: ?>
+                      <a href="index.php?page=siswa/detail_tugas&id=<?= (int) $tg['id'] ?>" class="btn btn-primary btn-sm">Kerjakan</a>
+                    <?php endif; ?>
+                  </div>
+                <?php endforeach; ?>
               </div>
-
-              <div class="schedule-item search-item">
-                <div class="schedule-time">29 Nov<br>23:59</div>
-                <div class="schedule-info">
-                  <strong>Layout Responsif Flexbox &amp; Grid</strong>
-                  <span>Pemrograman Web Native &bull; Belum Dikumpulkan</span>
-                </div>
-                <a href="index.php?page=siswa/detail_tugas" class="btn btn-primary btn-sm">Kerjakan</a>
-              </div>
-
-              <div class="schedule-item search-item">
-                <div class="schedule-time">20 Nov<br>Selesai</div>
-                <div class="schedule-info">
-                  <strong>Wireframe Aplikasi E-Learning</strong>
-                  <span>Desain Antarmuka UI/UX &bull; Nilai: 92</span>
-                </div>
-                <a href="index.php?page=siswa/riwayat_tugas" class="btn btn-outline btn-sm">Riwayat</a>
-              </div>
-            </div>
+            <?php endif; ?>
           </div>
         </section>
 
@@ -288,58 +274,30 @@
             <a href="index.php?page=siswa/materi" class="panel-link">Lihat Semua Materi &rarr;</a>
           </div>
 
-          <div class="cards-grid-3" style="margin-bottom: 0;">
-            <article class="class-card card-lift search-item">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span class="badge badge-primary">Baru &bull; Video</span>
-              </div>
-              <div>
-                <h3>Pemrograman Web</h3>
-                <p>Bab 2: Layout Modern CSS Grid &amp; Flexbox</p>
-              </div>
-              <div class="class-card-foot">
-                <div class="instructor-chip">
-                  <img src="assets/img/avatar-guru.png" alt="Pak Budi" class="avatar-xs">
-                  <span>Pak Budi</span>
-                </div>
-                <a href="index.php?page=siswa/detail_materi" class="btn btn-primary btn-sm">Buka Materi</a>
-              </div>
-            </article>
-
-            <article class="class-card card-lift search-item">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span class="badge badge-sky">Basis Data &bull; PDF</span>
-              </div>
-              <div>
-                <h3>Basis Data MySQL</h3>
-                <p>Bab 3: Relasi Tabel &amp; Query INNER JOIN</p>
-              </div>
-              <div class="class-card-foot">
-                <div class="instructor-chip">
-                  <img src="assets/img/avatar-guru.png" alt="Pak Budi" class="avatar-xs">
-                  <span>Pak Budi</span>
-                </div>
-                <a href="index.php?page=siswa/detail_materi" class="btn btn-primary btn-sm">Buka Materi</a>
-              </div>
-            </article>
-
-            <article class="class-card card-lift search-item">
-              <div style="display: flex; justify-content: space-between; align-items: center;">
-                <span class="badge badge-success">UI/UX &bull; Presentasi</span>
-              </div>
-              <div>
-                <h3>Desain Antarmuka</h3>
-                <p>Bab 1: Prinsip Grid, Tipografi &amp; Kontras</p>
-              </div>
-              <div class="class-card-foot">
-                <div class="instructor-chip">
-                  <img src="assets/img/avatar-s1.png" alt="Bu Andini" class="avatar-xs">
-                  <span>Bu Andini</span>
-                </div>
-                <a href="index.php?page=siswa/detail_materi" class="btn btn-primary btn-sm">Buka Materi</a>
-              </div>
-            </article>
-          </div>
+          <?php if (empty($materiTerbaru)): ?>
+            <p style="color: var(--muted); font-size: 14px;">Belum ada materi tersedia. Gabung ke kelas untuk mengakses materi pembelajaran.</p>
+          <?php else: ?>
+            <div class="cards-grid-3" style="margin-bottom: 0;">
+              <?php foreach ($materiTerbaru as $mt): ?>
+                <article class="class-card card-lift search-item">
+                  <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span class="badge badge-primary"><?= htmlspecialchars($mt['nama_mapel']) ?> &bull; <?= htmlspecialchars(ucfirst($mt['tipe'])) ?></span>
+                  </div>
+                  <div>
+                    <h3><?= htmlspecialchars($mt['judul']) ?></h3>
+                    <p><?= htmlspecialchars(mb_strimwidth($mt['konten'] ?? 'Materi pembelajaran kelas.', 0, 85, '...')) ?></p>
+                  </div>
+                  <div class="class-card-foot">
+                    <div class="instructor-chip">
+                      <img src="assets/img/<?= htmlspecialchars($mt['avatar_pengajar'] ?: 'avatar-guru.png') ?>" alt="<?= htmlspecialchars($mt['nama_pengajar']) ?>" class="avatar-xs">
+                      <span><?= htmlspecialchars($mt['nama_pengajar']) ?></span>
+                    </div>
+                    <a href="index.php?page=siswa/detail_materi&id=<?= (int) $mt['id'] ?>" class="btn btn-primary btn-sm">Buka Materi</a>
+                  </div>
+                </article>
+              <?php endforeach; ?>
+            </div>
+          <?php endif; ?>
         </section>
 
       </main>

@@ -1,4 +1,9 @@
-<!DOCTYPE html>
+<?php
+$isLoggedIn   = !empty($currentUser);
+$dashboardUrl = ($isLoggedIn && ($currentUser['role'] ?? '') === 'pengajar')
+    ? 'index.php?page=pengajar/dashboard'
+    : 'index.php?page=siswa/dashboard';
+?><!DOCTYPE html>
 <html lang="id" data-type="software">
 
 <head>

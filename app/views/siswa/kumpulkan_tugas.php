@@ -53,6 +53,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <polyline points="16 17 21 12 16 7" />
@@ -81,20 +82,13 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="2 tugas mendekati batas waktu pengumpulan.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-siswa.png" alt="Foto profil Moch Farel" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-siswa.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Moch Farel</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Siswa') ?></strong>
               <span>Siswa</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
@@ -103,29 +97,42 @@
         <div class="welcome-row" data-enter>
           <div>
             <h1>Kumpulkan Jawaban Tugas</h1>
-            <p>Tugas: <strong>Latihan Query JOIN MySQL</strong> (Basis Data)</p>
+            <p>Tugas: <strong><?= htmlspecialchars($tugas['judul']) ?></strong> (<?= htmlspecialchars($tugas['nama_mapel']) ?>)</p>
           </div>
-          <a href="index.php?page=siswa/detail_tugas" class="btn btn-outline">&larr; Kembali ke Detail Tugas</a>
+          <a href="index.php?page=siswa/detail_tugas&id=<?= (int) $tugas['id'] ?>" class="btn btn-outline">&larr; Kembali ke Detail Tugas</a>
         </div>
 
+        <?php if (!empty($flash)): ?>
+          <div style="max-width: 760px; padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-size: 14px; font-weight: 500;
+            background: <?= $flash['type'] === 'error' ? 'var(--danger-soft)' : 'var(--emerald-soft)' ?>;
+            color: <?= $flash['type'] === 'error' ? 'var(--danger)' : 'var(--emerald)' ?>;
+            border: 1px solid <?= $flash['type'] === 'error' ? '#fecaca' : '#a7f3d0' ?>;">
+            <?= htmlspecialchars($flash['message']) ?>
+          </div>
+        <?php endif; ?>
+
         <div class="panel" style="max-width: 760px;" data-enter>
-          <form action="#" method="POST" enctype="multipart/form-data" data-demo-submit="Jawaban tugas berhasil diunggah (Mode Frontend).">
+          <form action="index.php?page=siswa/proses_kumpulkan_tugas" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="tugas_id" value="<?= (int) $tugas['id'] ?>">
+
             <div class="form-group">
-              <label for="file_jawaban">Upload File Jawaban (PDF / DOCX / ZIP / SQL)</label>
+              <label for="file_jawaban">Upload File Jawaban (PDF / DOCX / ZIP / SQL / Gambar)</label>
               <div class="upload-zone">
-                <input type="file" id="file_jawaban" name="file_jawaban" accept=".pdf,.doc,.docx,.zip,.sql" required>
+                <input type="file" id="file_jawaban" name="file_jawaban" accept=".pdf,.doc,.docx,.zip,.rar,.sql,.txt,.ppt,.pptx,.xls,.xlsx,.jpg,.jpeg,.png" required>
                 <p style="font-weight: 600; color: var(--navy);">Klik area ini untuk memilih file jawaban Anda</p>
-                <p class="upload-filename" style="font-size: 13px; color: var(--muted); margin-top: 4px;">Akan disimpan ke folder uploads/jawaban/ (Maks. 10MB)</p>
+                <p class="upload-filename" style="font-size: 13px; color: var(--muted); margin-top: 4px;">
+                  <?= !empty($tugas['file_jawaban']) ? 'File sebelumnya: ' . htmlspecialchars(basename($tugas['file_jawaban'])) . ' (akan diganti)' : 'Maksimal ukuran file 10MB' ?>
+                </p>
               </div>
             </div>
 
             <div class="form-group">
               <label for="catatan">Catatan untuk Pengajar (Opsional)</label>
-              <textarea id="catatan" name="catatan" class="form-control" placeholder="Tambahkan catatan singkat bila diperlukan..."></textarea>
+              <textarea id="catatan" name="catatan" class="form-control" placeholder="Tambahkan catatan singkat bila diperlukan..."><?= htmlspecialchars($tugas['catatan_siswa'] ?? '') ?></textarea>
             </div>
 
             <div style="display: flex; gap: 12px; justify-content: flex-end;">
-              <a href="index.php?page=siswa/detail_tugas" class="btn btn-outline">Batal</a>
+              <a href="index.php?page=siswa/detail_tugas&id=<?= (int) $tugas['id'] ?>" class="btn btn-outline">Batal</a>
               <button type="submit" class="btn btn-primary">Kirim Jawaban</button>
             </div>
           </form>

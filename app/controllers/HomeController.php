@@ -3,6 +3,13 @@ class HomeController extends Controller
 {
     public function index(): void
     {
-        $this->view('home/index');
+        $mapelModel  = new Mapel();
+        $overview    = $mapelModel->getPublicOverview();
+        $currentUser = $_SESSION['user'] ?? null;
+
+        $this->view('home/index', [
+            'overview'    => $overview,
+            'currentUser' => $currentUser,
+        ]);
     }
 }

@@ -34,6 +34,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg><span>Keluar</span></a>
       </div>
     </aside>
@@ -51,131 +52,74 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="3 tugas baru dikumpulkan siswa hari ini.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-guru.png" alt="Foto profil Pak Budi Santoso" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-guru.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Budi Santoso</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Pengajar') ?></strong>
               <span>Pengajar</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
       <main id="main">
-        
-<div class="welcome-row" data-enter>
-  <div>
-    <h1>Mata Pelajaran</h1>
-    <p>Kelola daftar mata pelajaran yang Anda ampu beserta jumlah materi dan tugas.</p>
-  </div>
-  <a href="index.php?page=pengajar/tambah_mapel" class="btn btn-primary">+ Tambah Mata Pelajaran</a>
-</div>
 
-<div class="courses-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
-  <article class="course-card card-lift search-item">
-    <div class="course-thumb">
-      <img src="assets/img/course-web.png" alt="Sampul Pemrograman Web">
-      <span class="course-duration">WEB-101</span>
-    </div>
-    <div class="course-body">
-      <h3>Pemrograman Web Native</h3>
-      <div class="course-meta"><span>14 Materi</span><span>32 Siswa</span></div>
-      <div class="class-code-box">
-        <div class="class-code-info">
-          <span class="class-code-label">Kode Kelas</span>
-          <span class="badge badge-primary class-code-badge">WEB-A1B2</span>
+        <div class="welcome-row" data-enter>
+          <div>
+            <h1>Mata Pelajaran</h1>
+            <p>Kelola daftar mata pelajaran yang Anda ampu beserta jumlah materi dan tugas.</p>
+          </div>
+          <a href="index.php?page=pengajar/tambah_mapel" class="btn btn-primary">+ Tambah Mata Pelajaran</a>
         </div>
-        <button type="button" class="btn btn-outline btn-sm btn-copy-code" data-copy-code="WEB-A1B2" aria-label="Salin kode kelas WEB-A1B2">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Salin Kode</span>
-        </button>
-      </div>
-      <div class="course-footer">
-        <a href="index.php?page=pengajar/materi" class="btn btn-primary btn-sm">Materi</a>
-        <a href="index.php?page=pengajar/tugas" class="btn btn-outline btn-sm">Tugas</a>
-      </div>
-    </div>
-  </article>
 
-  <article class="course-card card-lift search-item">
-    <div class="course-thumb">
-      <img src="assets/img/course-db.png" alt="Sampul Basis Data MySQL">
-      <span class="course-duration">DB-102</span>
-    </div>
-    <div class="course-body">
-      <h3>Basis Data Relasional MySQL</h3>
-      <div class="course-meta"><span>11 Materi</span><span>32 Siswa</span></div>
-      <div class="class-code-box">
-        <div class="class-code-info">
-          <span class="class-code-label">Kode Kelas</span>
-          <span class="badge badge-primary class-code-badge">DB-C3D4</span>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm btn-copy-code" data-copy-code="DB-C3D4" aria-label="Salin kode kelas DB-C3D4">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Salin Kode</span>
-        </button>
-      </div>
-      <div class="course-footer">
-        <a href="index.php?page=pengajar/materi" class="btn btn-primary btn-sm">Materi</a>
-        <a href="index.php?page=pengajar/tugas" class="btn btn-outline btn-sm">Tugas</a>
-      </div>
-    </div>
-  </article>
+        <?php if (!empty($flash)): ?>
+          <div style="padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; font-weight: 500;
+            background: <?= $flash['type'] === 'error' ? 'var(--danger-soft)' : 'var(--emerald-soft)' ?>;
+            color: <?= $flash['type'] === 'error' ? 'var(--danger)' : 'var(--emerald)' ?>;
+            border: 1px solid <?= $flash['type'] === 'error' ? '#fecaca' : '#a7f3d0' ?>;">
+            <?= htmlspecialchars($flash['message']) ?>
+          </div>
+        <?php endif; ?>
 
-  <article class="course-card card-lift search-item">
-    <div class="course-thumb">
-      <img src="assets/img/course-uiux.png" alt="Sampul Desain UI/UX">
-      <span class="course-duration">UIX-201</span>
-    </div>
-    <div class="course-body">
-      <h3>Desain Antarmuka UI/UX</h3>
-      <div class="course-meta"><span>9 Materi</span><span>30 Siswa</span></div>
-      <div class="class-code-box">
-        <div class="class-code-info">
-          <span class="class-code-label">Kode Kelas</span>
-          <span class="badge badge-primary class-code-badge">UIX-E5F6</span>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm btn-copy-code" data-copy-code="UIX-E5F6" aria-label="Salin kode kelas UIX-E5F6">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Salin Kode</span>
-        </button>
-      </div>
-      <div class="course-footer">
-        <a href="index.php?page=pengajar/materi" class="btn btn-primary btn-sm">Materi</a>
-        <a href="index.php?page=pengajar/tugas" class="btn btn-outline btn-sm">Tugas</a>
-      </div>
-    </div>
-  </article>
-
-  <article class="course-card card-lift search-item">
-    <div class="course-thumb">
-      <img src="assets/img/course-net.png" alt="Sampul Jaringan Komputer">
-      <span class="course-duration">NET-204</span>
-    </div>
-    <div class="course-body">
-      <h3>Jaringan Komputer Dasar</h3>
-      <div class="course-meta"><span>7 Materi</span><span>34 Siswa</span></div>
-      <div class="class-code-box">
-        <div class="class-code-info">
-          <span class="class-code-label">Kode Kelas</span>
-          <span class="badge badge-primary class-code-badge">NET-G7H8</span>
-        </div>
-        <button type="button" class="btn btn-outline btn-sm btn-copy-code" data-copy-code="NET-G7H8" aria-label="Salin kode kelas NET-G7H8">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-          <span>Salin Kode</span>
-        </button>
-      </div>
-      <div class="course-footer">
-        <a href="index.php?page=pengajar/materi" class="btn btn-primary btn-sm">Materi</a>
-        <a href="index.php?page=pengajar/tugas" class="btn btn-outline btn-sm">Tugas</a>
-      </div>
-    </div>
-  </article>
-</div>
+        <?php if (empty($mapelList)): ?>
+          <div class="panel" style="text-align: center; padding: 48px 24px;">
+            <h3 style="color: var(--navy); margin-bottom: 8px;">Belum Ada Mata Pelajaran</h3>
+            <p style="color: var(--muted); margin-bottom: 20px;">Silakan tambahkan mata pelajaran pertama Anda untuk mulai membagikan materi dan tugas.</p>
+            <a href="index.php?page=pengajar/tambah_mapel" class="btn btn-primary">+ Tambah Mata Pelajaran</a>
+          </div>
+        <?php else: ?>
+          <div class="courses-grid" style="grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));">
+            <?php foreach ($mapelList as $m): ?>
+              <article class="course-card card-lift search-item">
+                <div class="course-thumb">
+                  <img src="assets/img/<?= htmlspecialchars($m['thumbnail'] ?: 'course-web.png') ?>" alt="Sampul <?= htmlspecialchars($m['nama_mapel']) ?>">
+                  <span class="course-duration"><?= htmlspecialchars($m['kode_mapel']) ?></span>
+                </div>
+                <div class="course-body">
+                  <h3><?= htmlspecialchars($m['nama_mapel']) ?></h3>
+                  <div class="course-meta">
+                    <span><?= (int) $m['total_materi'] ?> Materi</span>
+                    <span><?= (int) $m['total_siswa'] ?> Siswa</span>
+                  </div>
+                  <div class="class-code-box">
+                    <div class="class-code-info">
+                      <span class="class-code-label">Kode Kelas</span>
+                      <span class="badge badge-primary class-code-badge"><?= htmlspecialchars($m['kode_kelas']) ?></span>
+                    </div>
+                    <button type="button" class="btn btn-outline btn-sm btn-copy-code" data-copy-code="<?= htmlspecialchars($m['kode_kelas']) ?>" aria-label="Salin kode kelas <?= htmlspecialchars($m['kode_kelas']) ?>">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <span>Salin Kode</span>
+                    </button>
+                  </div>
+                  <div class="course-footer">
+                    <a href="index.php?page=pengajar/materi&mapel_id=<?= (int) $m['id'] ?>" class="btn btn-primary btn-sm">Materi</a>
+                    <a href="index.php?page=pengajar/tugas&mapel_id=<?= (int) $m['id'] ?>" class="btn btn-outline btn-sm">Tugas</a>
+                  </div>
+                </div>
+              </article>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
 
       </main>
     </div>

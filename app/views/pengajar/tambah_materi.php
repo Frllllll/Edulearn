@@ -53,6 +53,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <polyline points="16 17 21 12 16 7" />
@@ -81,20 +82,13 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="3 tugas baru dikumpulkan siswa hari ini.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-guru.png" alt="Foto profil Pak Budi Santoso" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-guru.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Budi Santoso</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Pengajar') ?></strong>
               <span>Pengajar</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
@@ -108,21 +102,31 @@
           <a href="index.php?page=pengajar/materi" class="btn btn-outline">&larr; Kembali ke Materi</a>
         </div>
 
+        <?php if (!empty($flash)): ?>
+          <div style="max-width: 780px; padding: 12px 16px; border-radius: 10px; margin-bottom: 18px; font-size: 14px; font-weight: 500;
+            background: <?= $flash['type'] === 'error' ? 'var(--danger-soft)' : 'var(--emerald-soft)' ?>;
+            color: <?= $flash['type'] === 'error' ? 'var(--danger)' : 'var(--emerald)' ?>;
+            border: 1px solid <?= $flash['type'] === 'error' ? '#fecaca' : '#a7f3d0' ?>;">
+            <?= htmlspecialchars($flash['message']) ?>
+          </div>
+        <?php endif; ?>
+
         <div class="panel" style="max-width: 780px;">
-          <form action="#" method="POST" enctype="multipart/form-data" data-demo-submit="Materi berhasil ditambahkan (Mode Frontend).">
+          <form action="index.php?page=pengajar/proses_tambah_materi" method="POST" enctype="multipart/form-data">
             <div class="form-grid">
               <div class="form-group">
                 <label for="id_mapel">Mata Pelajaran</label>
                 <select id="id_mapel" name="id_mapel" class="form-control" required>
-                  <option value="1">Pemrograman Web Native</option>
-                  <option value="2">Basis Data Relasional MySQL</option>
-                  <option value="3">Desain Antarmuka UI/UX</option>
-                  <option value="4">Jaringan Komputer Dasar</option>
+                  <?php foreach ($mapelList as $mp): ?>
+                    <option value="<?= (int) $mp['id'] ?>" <?= $selectedMapelId === (int) $mp['id'] ? 'selected' : '' ?>>
+                      <?= htmlspecialchars($mp['kode_mapel'] . ' — ' . $mp['nama_mapel']) ?>
+                    </option>
+                  <?php endforeach; ?>
                 </select>
               </div>
               <div class="form-group full">
                 <label for="judul_materi">Judul Materi</label>
-                <input type="text" id="judul_materi" name="judul_materi" class="form-control" placeholder="Contoh: Koneksi PHP Native ke MySQL dengan MySQLi" required>
+                <input type="text" id="judul_materi" name="judul_materi" class="form-control" placeholder="Contoh: Koneksi PHP Native ke MySQL dengan PDO" required>
               </div>
               <div class="form-group full">
                 <label for="tautan_materi">Tautan Materi (Opsional)</label>

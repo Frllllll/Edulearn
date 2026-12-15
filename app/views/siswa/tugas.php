@@ -53,6 +53,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <polyline points="16 17 21 12 16 7" />
@@ -81,20 +82,13 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="2 tugas mendekati batas waktu pengumpulan.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-siswa.png" alt="Foto profil Moch Farel" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-siswa.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Moch Farel</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Siswa') ?></strong>
               <span>Siswa</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
@@ -105,7 +99,12 @@
             <h1>Daftar Tugas</h1>
             <p>Pantau seluruh tugas aktif, tenggat waktu, dan status pengumpulan dari kelas yang Anda ikuti.</p>
           </div>
-          <a href="index.php?page=siswa/riwayat_tugas" class="btn btn-outline">Lihat Riwayat Nilai</a>
+          <div style="display: flex; gap: 10px;">
+            <?php if ($selectedMapelId > 0): ?>
+              <a href="index.php?page=siswa/tugas" class="btn btn-outline">Semua Mapel</a>
+            <?php endif; ?>
+            <a href="index.php?page=siswa/riwayat_tugas" class="btn btn-outline">Lihat Riwayat Nilai</a>
+          </div>
         </div>
 
         <div class="filter-bar" data-filter-group=".tugas-row">
@@ -115,42 +114,58 @@
         </div>
 
         <div class="panel">
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Judul Tugas</th>
-                  <th>Mata Pelajaran</th>
-                  <th>Deadline</th>
-                  <th>Status</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr class="tugas-row search-item" data-category="belum">
-                  <td><strong>Latihan Query JOIN MySQL</strong></td>
-                  <td><span class="badge badge-sky">Basis Data</span></td>
-                  <td>26 Nov 2026, 23:59</td>
-                  <td><span class="badge badge-warning">Belum Dikumpulkan</span></td>
-                  <td><a href="index.php?page=siswa/detail_tugas" class="btn btn-primary btn-sm">Kerjakan</a></td>
-                </tr>
-                <tr class="tugas-row search-item" data-category="belum">
-                  <td><strong>Layout Responsif Flexbox &amp; Grid</strong></td>
-                  <td><span class="badge badge-primary">Pemrograman Web</span></td>
-                  <td>29 Nov 2026, 23:59</td>
-                  <td><span class="badge badge-warning">Belum Dikumpulkan</span></td>
-                  <td><a href="index.php?page=siswa/detail_tugas" class="btn btn-primary btn-sm">Kerjakan</a></td>
-                </tr>
-                <tr class="tugas-row search-item" data-category="selesai">
-                  <td><strong>Wireframe Aplikasi E-Learning</strong></td>
-                  <td><span class="badge badge-success">Desain UI/UX</span></td>
-                  <td>20 Nov 2026, 23:59</td>
-                  <td><span class="badge badge-success">Sudah Dinilai (92)</span></td>
-                  <td><a href="index.php?page=siswa/riwayat_tugas" class="btn btn-outline btn-sm">Lihat Riwayat</a></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <?php if (empty($tugasList)): ?>
+            <div style="text-align: center; padding: 40px 20px;">
+              <h3 style="color: var(--navy); margin-bottom: 8px;">Belum Ada Tugas</h3>
+              <p style="color: var(--muted); margin-bottom: 18px;">Belum ada tugas yang diberikan pada kelas yang Anda ikuti.</p>
+              <a href="index.php?page=siswa/mapel" class="btn btn-primary">Lihat Kelas Diikuti</a>
+            </div>
+          <?php else: ?>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Judul Tugas</th>
+                    <th>Mata Pelajaran</th>
+                    <th>Deadline</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <?php foreach ($tugasList as $tg): ?>
+                    <?php
+                      $sudahKumpul = !empty($tg['submission_id']);
+                      $cat = $sudahKumpul ? 'selesai' : 'belum';
+                    ?>
+                    <tr class="tugas-row search-item" data-category="<?= $cat ?>">
+                      <td><strong><?= htmlspecialchars($tg['judul']) ?></strong></td>
+                      <td><span class="badge badge-sky"><?= htmlspecialchars($tg['nama_mapel']) ?></span></td>
+                      <td><?= date('d M Y, H:i', strtotime($tg['deadline'])) ?></td>
+                      <td>
+                        <?php if (!$sudahKumpul): ?>
+                          <span class="badge badge-warning">Belum Dikumpulkan</span>
+                        <?php elseif ($tg['submission_status'] === 'dinilai'): ?>
+                          <span class="badge badge-success">Sudah Dinilai (<?= (int) $tg['submission_nilai'] ?>)</span>
+                        <?php else: ?>
+                          <span class="badge badge-primary">Menunggu Nilai</span>
+                        <?php endif; ?>
+                      </td>
+                      <td>
+                        <?php if (!$sudahKumpul): ?>
+                          <a href="index.php?page=siswa/detail_tugas&id=<?= (int) $tg['id'] ?>" class="btn btn-primary btn-sm">Kerjakan</a>
+                        <?php elseif ($tg['submission_status'] === 'dinilai'): ?>
+                          <a href="index.php?page=siswa/riwayat_tugas" class="btn btn-outline btn-sm">Lihat Riwayat</a>
+                        <?php else: ?>
+                          <a href="index.php?page=siswa/detail_tugas&id=<?= (int) $tg['id'] ?>" class="btn btn-outline btn-sm">Detail / Edit</a>
+                        <?php endif; ?>
+                      </td>
+                    </tr>
+                  <?php endforeach; ?>
+                </tbody>
+              </table>
+            </div>
+          <?php endif; ?>
         </div>
 
       </main>

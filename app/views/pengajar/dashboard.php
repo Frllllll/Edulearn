@@ -53,6 +53,7 @@
       </nav>
 
       <div class="sidebar-logout">
+     <a href="index.php?page=home" style="margin-bottom: 6px; color: #cbd5e1;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>Beranda Utama</span></a>
         <a href="index.php?page=logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
             <polyline points="16 17 21 12 16 7" />
@@ -81,20 +82,13 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="icon-btn" aria-label="Notifikasi" data-demo-action="3 tugas baru dikumpulkan siswa hari ini.">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
-              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
-            </svg>
-            <span class="notif-dot"></span>
-          </button>
-          <div class="profile-chip">
-            <img src="assets/img/avatar-guru.png" alt="Foto profil Pak Budi Santoso" class="avatar-sm">
+          <a href="index.php?page=profil" class="profile-chip" title="Lihat & Edit Profil" style="text-decoration: none; color: inherit;">
+            <img src="assets/img/<?= htmlspecialchars($_SESSION['user']['avatar'] ?? 'avatar-guru.png') ?>" alt="Foto profil" class="avatar-sm" style="object-fit: cover;">
             <div>
-              <strong>Budi Santoso</strong>
+              <strong><?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Pengajar') ?></strong>
               <span>Pengajar</span>
             </div>
-          </div>
+          </a>
         </div>
       </header>
 
@@ -102,7 +96,7 @@
 
         <section class="welcome-row" data-enter>
           <div>
-            <h1>Selamat Datang, Pak Budi</h1>
+            <h1>Selamat Datang, <?= htmlspecialchars($_SESSION['user']['nama'] ?? 'Pengajar') ?></h1>
             <p>Ringkasan kelas, materi pembelajaran, dan pengumpulan tugas siswa hari ini.</p>
           </div>
           <div class="quick-actions">
@@ -140,10 +134,10 @@
                 </svg></div>
               <div>
                 <div class="kpi-label">Total Mata Pelajaran</div>
-                <div class="kpi-value">4</div>
+                <div class="kpi-value"><?= (int) ($stats['total_mapel'] ?? 0) ?></div>
               </div>
             </div>
-            <div class="kpi-trend">+1 Mapel semester ini</div>
+            <div class="kpi-trend">Aktif semester ini</div>
           </article>
 
           <article class="kpi-card card-lift">
@@ -156,10 +150,10 @@
                 </svg></div>
               <div>
                 <div class="kpi-label">Total Siswa Aktif</div>
-                <div class="kpi-value">128</div>
+                <div class="kpi-value"><?= (int) ($stats['total_siswa'] ?? 0) ?></div>
               </div>
             </div>
-            <div class="kpi-trend">+12 Siswa minggu ini</div>
+            <div class="kpi-trend">Tergabung di kelas Anda</div>
           </article>
 
           <article class="kpi-card card-lift">
@@ -170,10 +164,10 @@
                 </svg></div>
               <div>
                 <div class="kpi-label">Tugas Aktif</div>
-                <div class="kpi-value">8</div>
+                <div class="kpi-value"><?= (int) ($stats['total_tugas'] ?? 0) ?></div>
               </div>
             </div>
-            <div class="kpi-trend">3 Menunggu penilaian</div>
+            <div class="kpi-trend"><?= (int) ($stats['menunggu_penilaian'] ?? 0) ?> Menunggu penilaian</div>
           </article>
 
           <article class="kpi-card card-lift">
@@ -184,10 +178,10 @@
                 </svg></div>
               <div>
                 <div class="kpi-label">Total Materi</div>
-                <div class="kpi-value">24</div>
+                <div class="kpi-value"><?= (int) ($stats['total_materi'] ?? 0) ?></div>
               </div>
             </div>
-            <div class="kpi-trend">+4 Materi bulan ini</div>
+            <div class="kpi-trend">Tersedia untuk siswa</div>
           </article>
         </section>
 
@@ -198,61 +192,29 @@
               <a href="index.php?page=pengajar/pengumpulan" class="panel-link">Lihat Semua</a>
             </div>
             <div class="activity-list">
-              <div class="activity-item">
-                <div class="activity-user">
-                  <img src="assets/img/avatar-siswa.png" alt="Moch Farel" class="avatar-sm">
-                  <div>
-                    <strong>Moch Farel mengumpulkan tugas</strong>
-                    <span>Latihan Query JOIN MySQL &bull; Basis Data</span>
+              <?php if (empty($recentSubmissions)): ?>
+                <p style="color: var(--muted); font-size: 14px; padding: 12px 0;">Belum ada tugas yang dikumpulkan siswa.</p>
+              <?php else: ?>
+                <?php foreach ($recentSubmissions as $sub): ?>
+                  <div class="activity-item">
+                    <div class="activity-user">
+                      <img src="assets/img/<?= htmlspecialchars($sub['avatar_siswa'] ?: 'avatar-siswa.png') ?>" alt="<?= htmlspecialchars($sub['nama_siswa']) ?>" class="avatar-sm">
+                      <div>
+                        <strong><?= htmlspecialchars($sub['nama_siswa']) ?> mengumpulkan tugas</strong>
+                        <span><?= htmlspecialchars($sub['judul_tugas']) ?> &bull; <?= htmlspecialchars($sub['nama_mapel']) ?></span>
+                      </div>
+                    </div>
+                    <div class="activity-meta">
+                      <?php if ($sub['status'] === 'dinilai'): ?>
+                        <span class="badge badge-success">Dinilai: <?= (int) $sub['nilai'] ?></span>
+                      <?php else: ?>
+                        <span class="badge badge-warning">Perlu Dinilai</span>
+                      <?php endif; ?>
+                      <time><?= date('d M H:i', strtotime($sub['submitted_at'])) ?></time>
+                    </div>
                   </div>
-                </div>
-                <div class="activity-meta">
-                  <span class="badge badge-success">Dikumpulkan</span>
-                  <time>09:15 WIB</time>
-                </div>
-              </div>
-
-              <div class="activity-item">
-                <div class="activity-user">
-                  <img src="assets/img/avatar-s2.png" alt="Nadia Dewi" class="avatar-sm">
-                  <div>
-                    <strong>Nadia Dewi mengumpulkan tugas</strong>
-                    <span>Layout Responsif Flexbox &bull; Pemrograman Web</span>
-                  </div>
-                </div>
-                <div class="activity-meta">
-                  <span class="badge badge-warning">Perlu Dinilai</span>
-                  <time>11:40 WIB</time>
-                </div>
-              </div>
-
-              <div class="activity-item">
-                <div class="activity-user">
-                  <img src="assets/img/avatar-s1.png" alt="Arif Rahman" class="avatar-sm">
-                  <div>
-                    <strong>Arif Rahman mengumpulkan tugas</strong>
-                    <span>Wireframe Aplikasi E-Learning &bull; Desain UI/UX</span>
-                  </div>
-                </div>
-                <div class="activity-meta">
-                  <span class="badge badge-success">Dinilai: 92</span>
-                  <time>Kemarin</time>
-                </div>
-              </div>
-
-              <div class="activity-item">
-                <div class="activity-user">
-                  <img src="assets/img/avatar-s3.png" alt="Raka Pratama" class="avatar-sm">
-                  <div>
-                    <strong>Raka Pratama mengumpulkan tugas</strong>
-                    <span>Subnetting IPv4 Kelas C &bull; Jaringan Komputer</span>
-                  </div>
-                </div>
-                <div class="activity-meta">
-                  <span class="badge badge-warning">Perlu Dinilai</span>
-                  <time>Kemarin</time>
-                </div>
-              </div>
+                <?php endforeach; ?>
+              <?php endif; ?>
             </div>
           </div>
 
@@ -262,41 +224,20 @@
               <a href="index.php?page=pengajar/tugas" class="panel-link">Kelola Tugas</a>
             </div>
             <div class="schedule-list">
-              <div class="schedule-item">
-                <div class="schedule-time">26 Nov<br>23:59</div>
-                <div class="schedule-info">
-                  <strong>Latihan Query JOIN MySQL</strong>
-                  <span>Basis Data &bull; 24/32 Siswa mengumpulkan</span>
-                </div>
-                <a href="index.php?page=pengajar/pengumpulan" class="btn btn-outline btn-sm">Periksa</a>
-              </div>
-
-              <div class="schedule-item">
-                <div class="schedule-time">29 Nov<br>23:59</div>
-                <div class="schedule-info">
-                  <strong>Layout Responsif Flexbox &amp; Grid</strong>
-                  <span>Pemrograman Web &bull; 19/32 Siswa mengumpulkan</span>
-                </div>
-                <a href="index.php?page=pengajar/pengumpulan" class="btn btn-outline btn-sm">Periksa</a>
-              </div>
-
-              <div class="schedule-item">
-                <div class="schedule-time">02 Des<br>23:59</div>
-                <div class="schedule-info">
-                  <strong>Wireframe Aplikasi E-Learning</strong>
-                  <span>Desain UI/UX &bull; 14/30 Siswa mengumpulkan</span>
-                </div>
-                <a href="index.php?page=pengajar/pengumpulan" class="btn btn-outline btn-sm">Periksa</a>
-              </div>
-
-              <div class="schedule-item">
-                <div class="schedule-time">05 Des<br>23:59</div>
-                <div class="schedule-info">
-                  <strong>Simulasi Routing Statis</strong>
-                  <span>Jaringan Komputer &bull; 8/34 Siswa mengumpulkan</span>
-                </div>
-                <a href="index.php?page=pengajar/pengumpulan" class="btn btn-outline btn-sm">Periksa</a>
-              </div>
+              <?php if (empty($upcomingDeadlines)): ?>
+                <p style="color: var(--muted); font-size: 14px; padding: 12px 0;">Belum ada jadwal deadline tugas.</p>
+              <?php else: ?>
+                <?php foreach ($upcomingDeadlines as $dl): ?>
+                  <div class="schedule-item">
+                    <div class="schedule-time"><?= date('d M', strtotime($dl['deadline'])) ?><br><?= date('H:i', strtotime($dl['deadline'])) ?></div>
+                    <div class="schedule-info">
+                      <strong><?= htmlspecialchars($dl['judul']) ?></strong>
+                      <span><?= htmlspecialchars($dl['nama_mapel']) ?> &bull; <?= (int) $dl['total_kumpul'] ?>/<?= (int) $dl['total_siswa'] ?> Siswa mengumpulkan</span>
+                    </div>
+                    <a href="index.php?page=pengajar/pengumpulan" class="btn btn-outline btn-sm">Periksa</a>
+                  </div>
+                <?php endforeach; ?>
+              <?php endif; ?>
             </div>
           </div>
         </section>
