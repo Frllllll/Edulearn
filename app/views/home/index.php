@@ -17,6 +17,7 @@ $dashboardUrl = ($isLoggedIn && ($currentUser['role'] ?? '') === 'pengajar')
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css?v=20261214">
+  <link rel="stylesheet" href="assets/css/fitur.css?v=20261215">
 </head>
 
 <body>
@@ -203,12 +204,63 @@ $dashboardUrl = ($isLoggedIn && ($currentUser['role'] ?? '') === 'pengajar')
     </section>
 
     <!-- Features Section -->
-    <section id="fitur" class="section-block">
+    <section id="fitur" class="section-block fitur-section">
       <div class="wrap">
-        <div class="section-head-center">
-          <span class="eyebrow" style="justify-content: center;">Fitur Utama Website</span>
-          <h2 class="section-title">Semua yang Anda Butuhkan untuk Belajar &amp; Mengajar</h2>
-          <p class="section-desc" style="margin-bottom: 0;">EduLearn menyediakan fitur terstruktur bagi pengajar dan siswa dalam mengelola kelas, materi, tugas, hingga penilaian.</p>
+        <!-- Baris atas: teks di kiri, foto di kanan (gaya dan CSS-nya ada di assets/css/fitur.css) -->
+        <div class="fitur-intro">
+          <div class="fitur-intro-text">
+            <span class="eyebrow">Fitur Utama Website</span>
+            <h2 class="section-title">Semua yang Anda Butuhkan untuk Belajar &amp; Mengajar</h2>
+            <p class="section-desc">EduLearn menyediakan fitur terstruktur bagi pengajar dan siswa dalam mengelola kelas, materi, tugas, hingga penilaian.</p>
+
+            <div class="fitur-stats">
+              <div class="fitur-stat">
+                <strong>6</strong>
+                <span>Fitur Utama</span>
+              </div>
+              <div class="fitur-stat fitur-stat-sky">
+                <strong>2</strong>
+                <span>Portal Terpisah</span>
+              </div>
+              <div class="fitur-stat fitur-stat-amber">
+                <strong>24/7</strong>
+                <span>Akses Materi</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="fitur-visual">
+            <!-- Ganti foto: cukup ubah nama file di src (taruh file barunya di assets/img/) -->
+            <div class="fitur-photo-frame media-frame">
+              <img src="assets/img/rusty.jpg.png" alt="Ilustrasi siswa berseragam dengan logo EduLearn" loading="lazy">
+            </div>
+
+            <div class="floating-stat fitur-float fitur-float-top">
+              <div class="floating-stat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1" />
+                </svg>
+              </div>
+              <div>
+                <strong>Tugas &amp; Tenggat</strong>
+                <span>Pengumpulan online</span>
+              </div>
+            </div>
+
+            <div class="floating-stat fitur-float fitur-float-bottom">
+              <div class="floating-stat-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <div>
+                <strong>Nilai Transparan</strong>
+                <span>Riwayat tiap siswa</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="cards-grid-3 features-grid">

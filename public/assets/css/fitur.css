@@ -1,0 +1,197 @@
+/* =========================================================
+   EduLearn — Landing page: bagian "Fitur Utama Website"
+   Dimuat SETELAH style.css. Semua aturan di sini memakai class
+   berawalan .fitur- jadi bagian lain di landing page tidak ikut berubah.
+   ========================================================= */
+
+.fitur-section {
+  overflow-x: clip; /* hiasan di pinggir foto tidak memunculkan scroll samping */
+}
+
+/* ---------- Baris atas: teks di kiri, foto di kanan (sama seperti hero) ---------- */
+.fitur-intro {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 56px;
+  margin-bottom: 72px;
+}
+.fitur-intro-text .section-title {
+  max-width: 520px;
+}
+.fitur-intro-text .section-desc {
+  max-width: 500px;
+  margin-bottom: 28px;
+}
+
+/* Deretan angka kecil di bawah deskripsi */
+.fitur-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.fitur-stat {
+  position: relative;
+  padding-left: 16px;
+  --dot: var(--primary);
+}
+.fitur-stat::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dot);
+}
+.fitur-stat-sky {
+  --dot: var(--sky);
+}
+.fitur-stat-amber {
+  --dot: var(--amber);
+}
+.fitur-stat strong {
+  display: block;
+  font-size: 28px;
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--navy);
+}
+.fitur-stat span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Foto dengan sudut melengkung + kartu mengambang ---------- */
+.fitur-visual {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  margin-left: auto;
+}
+/* Hiasan: kotak biru muda yang mengintip di belakang foto */
+.fitur-visual::before {
+  content: "";
+  position: absolute;
+  right: -18px;
+  bottom: -18px;
+  width: 78%;
+  height: 78%;
+  background: var(--primary-soft);
+  border: 1px solid #bfdbfe;
+  border-radius: 28px;
+  z-index: 0;
+}
+/* Hiasan: titik-titik kecil di pojok kanan atas */
+.fitur-visual::after {
+  content: "";
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  width: 112px;
+  height: 112px;
+  background-image: radial-gradient(#93c5fd 1.7px, transparent 1.7px);
+  background-size: 14px 14px;
+  z-index: 0;
+}
+
+.fitur-photo-frame {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 6px solid #fff;
+  border-radius: 28px 28px 28px 120px; /* sudut kiri bawah melengkung besar */
+  box-shadow: var(--shadow-lg);
+  background: #cfe3fb;
+  overflow: hidden;
+}
+.fitur-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.fitur-float {
+  z-index: 2;
+}
+.fitur-float strong {
+  font-size: 15px;
+  white-space: nowrap;
+}
+/* Kartu atas menempel di tepi atas foto (di luar area wajah), kartu bawah di area rok/kaki */
+.fitur-float-top {
+  left: -28px;
+  top: -26px;
+}
+.fitur-float-bottom {
+  right: -18px;
+  bottom: 52px;
+}
+.fitur-float-top .floating-stat-icon {
+  background: var(--amber-soft);
+  color: var(--amber);
+}
+.fitur-float-bottom .floating-stat-icon {
+  background: var(--emerald-soft);
+  color: var(--emerald);
+}
+
+/* ---------- Tablet & mobile: teks di atas, foto di bawah ---------- */
+@media (max-width: 960px) {
+  .fitur-intro {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    margin-bottom: 56px;
+  }
+  .fitur-visual {
+    max-width: 440px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .fitur-intro {
+    gap: 40px;
+    margin-bottom: 44px;
+  }
+  .fitur-stats {
+    gap: 16px 28px;
+  }
+  .fitur-stat strong {
+    font-size: 24px;
+  }
+  .fitur-photo-frame {
+    border-radius: 22px 22px 22px 80px;
+  }
+  .fitur-visual::before {
+    right: -10px;
+    bottom: -10px;
+  }
+  .fitur-visual::after {
+    top: -12px;
+    right: -10px;
+    width: 88px;
+    height: 88px;
+  }
+  .fitur-float {
+    padding: 8px 12px;
+  }
+  .fitur-float strong {
+    font-size: 14px;
+  }
+  .fitur-float-top {
+    left: 8px;
+    top: -22px;
+  }
+  .fitur-float-bottom {
+    right: -4px;
+    bottom: 34px;
+  }
+}
