@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 13, 2026 at 10:50 AM
+-- Generation Time: Dec 15, 2026 at 04:35 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -43,6 +43,7 @@ CREATE TABLE `kelas_siswa` (
 CREATE TABLE `mapel` (
   `id` int(11) NOT NULL,
   `pengajar_id` int(11) NOT NULL,
+  `kode_mapel` varchar(30) NOT NULL DEFAULT 'UMUM-101',
   `kode_kelas` varchar(20) NOT NULL,
   `nama_mapel` varchar(150) NOT NULL,
   `kategori` varchar(50) DEFAULT 'web',
@@ -56,9 +57,9 @@ CREATE TABLE `mapel` (
 -- Dumping data for table `mapel`
 --
 
-INSERT INTO `mapel` (`id`, `pengajar_id`, `kode_kelas`, `nama_mapel`, `kategori`, `tingkat`, `deskripsi`, `thumbnail`, `created_at`) VALUES
-(1, 1, 'WEB-101A', 'Pemrograman Web Native HTML, CSS & PHP', 'web', 'Tingkat Dasar', 'Membangun aplikasi web dinamis dari dasar menggunakan HTML, CSS, PHP Native, dan MySQL.', 'course-web.png', '2026-12-13 05:16:17'),
-(2, 1, 'DBS-202B', 'Perancangan Basis Data & Query MySQL', 'db', 'Tingkat Dasar', 'Mempelajari normalisasi tabel, relasi antar tabel, serta perintah SELECT, INSERT, UPDATE, DELETE, dan JOIN.', 'course-db.png', '2026-12-13 05:16:17');
+INSERT INTO `mapel` (`id`, `pengajar_id`, `kode_mapel`, `kode_kelas`, `nama_mapel`, `kategori`, `tingkat`, `deskripsi`, `thumbnail`, `created_at`) VALUES
+(1, 1, 'WEB-101', 'WEB-101A', 'Pemrograman Web Native HTML, CSS & PHP', 'web', 'Tingkat Dasar', 'Membangun aplikasi web dinamis dari dasar menggunakan HTML, CSS, PHP Native, dan MySQL.', 'course-web.png', '2026-12-13 05:16:17'),
+(2, 1, 'DB-102', 'DBS-202B', 'Perancangan Basis Data & Query MySQL', 'db', 'Tingkat Dasar', 'Mempelajari normalisasi tabel, relasi antar tabel, serta perintah SELECT, INSERT, UPDATE, DELETE, dan JOIN.', 'course-db.png', '2026-12-13 05:16:17');
 
 -- --------------------------------------------------------
 
@@ -148,7 +149,8 @@ CREATE TABLE `users` (
 
 INSERT INTO `users` (`id`, `nama`, `email`, `password`, `role`, `avatar`, `created_at`) VALUES
 (1, 'Pak Budi Santoso', 'budi@edulearn.example', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'pengajar', 'avatar-guru.png', '2026-12-13 05:16:17'),
-(2, 'Moch Farel', 'farel@edulearn.example', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'siswa', 'avatar-siswa.png', '2026-12-13 05:16:17');
+(2, 'Moch Farel', 'farel@edulearn.example', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'siswa', 'avatars/avatar_2_1797305254.jpg', '2026-12-13 05:16:17'),
+(3, 'Makinohara Shoko', 'shoko@edulearn.example', '$2y$10$8PanUMzQ4ukR/RW/Vo6ZyObzWwvBRq6e44xe8URxLLYtNPCK3UX5i', 'siswa', 'avatars/avatar_3_1797304766.jpg', '2026-12-15 02:55:55');
 
 --
 -- Indexes for dumped tables
@@ -207,37 +209,37 @@ ALTER TABLE `users`
 -- AUTO_INCREMENT for table `kelas_siswa`
 --
 ALTER TABLE `kelas_siswa`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `mapel`
 --
 ALTER TABLE `mapel`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `materi`
 --
 ALTER TABLE `materi`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT for table `pengumpulan_tugas`
 --
 ALTER TABLE `pengumpulan_tugas`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `tugas`
 --
 ALTER TABLE `tugas`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- Constraints for dumped tables
