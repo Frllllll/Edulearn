@@ -308,7 +308,7 @@ $currentAvt   = !empty($user['avatar']) ? $user['avatar'] : $defaultAvt;
 
           <!-- Kolom Kanan: Edit Nama & Ganti Kata Sandi -->
           <div class="profile-forms-col">
-            <!-- Form 1: Edit Nama -->
+            <!-- Form 1: Informasi Dasar -->
             <section class="panel">
               <div class="panel-head">
                 <h2>Informasi Dasar</h2>

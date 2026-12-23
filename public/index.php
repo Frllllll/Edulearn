@@ -1,6 +1,10 @@
 <?php
 session_start();
 
+if (is_file(__DIR__ . '/../vendor/autoload.php')) {
+    require_once __DIR__ . '/../vendor/autoload.php';
+}
+
 require_once __DIR__ . '/../config/Database.php';
 require_once __DIR__ . '/../app/core/Controller.php';
 require_once __DIR__ . '/../app/core/Router.php';
@@ -9,6 +13,7 @@ require_once __DIR__ . '/../app/models/Mapel.php';
 require_once __DIR__ . '/../app/models/Materi.php';
 require_once __DIR__ . '/../app/models/Tugas.php';
 require_once __DIR__ . '/../app/models/PengumpulanTugas.php';
+require_once __DIR__ . '/../app/services/NotificationService.php';
 require_once __DIR__ . '/../app/controllers/ProfilController.php';
 
 $router = new Router();
@@ -19,6 +24,7 @@ $router->add('login', 'AuthController', 'login');
 $router->add('auth/proses_login', 'AuthController', 'prosesLogin');
 $router->add('register', 'AuthController', 'register');
 $router->add('auth/proses_register', 'AuthController', 'prosesRegister');
+$router->add('verifikasi_email', 'AuthController', 'verifikasiEmail');
 $router->add('logout', 'AuthController', 'logout');
 
 // Route Portal Pengajar

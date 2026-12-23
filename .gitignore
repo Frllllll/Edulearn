@@ -1,0 +1,31 @@
+# Environment & kredensial lokal
+.env
+.env.local
+config/env.php
+
+# Tetap izinkan file template ikut di-push
+!.env.example
+!config/*.example.php
+
+# File upload lokal (jawaban, materi, tugas) - pertahankan subfolder & .gitkeep
+public/uploads/**
+!public/uploads/**/
+!public/uploads/**/.gitkeep
+
+# Foto profil hasil upload (beri tanda # di depan baris ini jika isinya dummy bersama)
+public/assets/img/avatars/*
+!public/assets/img/avatars/.gitkeep
+
+# Backup database & arsip
+database/backup*.sql
+*.sql.bak
+*.rar
+*.zip
+
+# Log, editor, dan file OS
+*.log
+logs/
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
