@@ -94,8 +94,8 @@
 
       <main id="main">
         <?php
-          $namaLengkap = $_SESSION['user']['nama'] ?? 'Siswa';
-          $rataNilaiText = $stats['rata_nilai'] !== null
+          $namaLengkap =$_SESSION['user']['nama'] ?? 'Siswa';
+          $rataNilaiText =$stats['rata_nilai'] !== null
             ? str_replace('.', ',', (string) $stats['rata_nilai'])
             : '-';
         ?>
@@ -103,7 +103,7 @@
         <section class="welcome-row" data-enter>
           <div>
             <h1>Selamat Datang kembali, <?= htmlspecialchars($namaLengkap) ?>!</h1>
-            <p>Anda tergabung di <?= (int) $stats['total_kelas'] ?> kelas dengan <?= (int) $stats['tugas_aktif'] ?> tugas aktif yang menunggu diselesaikan.</p>
+            <p>Anda tergabung di <?= (int) $stats['total_kelas'] ?> kelas dengan <?= (int)$stats['tugas_aktif'] ?> tugas aktif yang menunggu diselesaikan.</p>
           </div>
           <div class="quick-actions">
             <a href="index.php?page=siswa/mapel" class="quick-action-card">
@@ -210,11 +210,11 @@
               <p style="color: var(--muted); font-size: 14px;">Belum ada kelas yang diikuti. Klik <strong>+ Gabung Kelas</strong> untuk memasukkan kode kelas.</p>
             <?php else: ?>
               <div class="progress-list">
-                <?php foreach ($mapelList as $mp): ?>
+                <?php foreach ($mapelList as$mp): ?>
                   <?php
-                    $totalT = (int) $mp['total_tugas'];
-                    $selesaiT = (int) $mp['tugas_selesai'];
-                    $persen = $totalT > 0 ? (int) round(($selesaiT / $totalT) * 100) : 100;
+                    $totalT = (int)$mp['total_tugas'];
+                    $selesaiT = (int)$mp['tugas_selesai'];
+                    $persen =$totalT > 0 ? (int) round(($selesaiT / $totalT) * 100) : 0;
                   ?>
                   <div>
                     <div class="progress-row-head">
@@ -239,7 +239,7 @@
               <p style="color: var(--muted); font-size: 14px;">Belum ada tugas aktif pada kelas yang Anda ikuti.</p>
             <?php else: ?>
               <div class="schedule-list">
-                <?php foreach ($tugasList as $tg): ?>
+                <?php foreach ($tugasList as$tg): ?>
                   <?php $sudahKumpul = !empty($tg['submission_id']); ?>
                   <div class="schedule-item search-item">
                     <div class="schedule-time"><?= date('d M', strtotime($tg['deadline'])) ?><br><?= date('H:i', strtotime($tg['deadline'])) ?></div>
@@ -278,7 +278,7 @@
             <p style="color: var(--muted); font-size: 14px;">Belum ada materi tersedia. Gabung ke kelas untuk mengakses materi pembelajaran.</p>
           <?php else: ?>
             <div class="cards-grid-3" style="margin-bottom: 0;">
-              <?php foreach ($materiTerbaru as $mt): ?>
+              <?php foreach ($materiTerbaru as$mt): ?>
                 <article class="class-card card-lift search-item">
                   <div style="display: flex; justify-content: space-between; align-items: center;">
                     <span class="badge badge-primary"><?= htmlspecialchars($mt['nama_mapel']) ?> &bull; <?= htmlspecialchars(ucfirst($mt['tipe'])) ?></span>

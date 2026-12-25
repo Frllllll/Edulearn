@@ -234,7 +234,7 @@
                       <strong><?= htmlspecialchars($dl['judul']) ?></strong>
                       <span><?= htmlspecialchars($dl['nama_mapel']) ?> &bull; <?= (int) $dl['total_kumpul'] ?>/<?= (int) $dl['total_siswa'] ?> Siswa mengumpulkan</span>
                     </div>
-                    <a href="index.php?page=pengajar/pengumpulan" class="btn btn-outline btn-sm">Periksa</a>
+                    <a href="index.php?page=pengajar/pengumpulan&tugas_id=<?= (int) $dl['id'] ?>" class="btn btn-outline btn-sm">Periksa</a>
                   </div>
                 <?php endforeach; ?>
               <?php endif; ?>

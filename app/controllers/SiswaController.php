@@ -236,14 +236,6 @@ class SiswaController extends Controller
             $this->redirect('siswa/kumpulkan_tugas&id=' . $tugasId);
         }
 
-        // Hapus file jawaban lama jika siswa memperbarui jawaban sebelum dinilai
-        if (!empty($tugas['file_jawaban']) && str_starts_with($tugas['file_jawaban'], 'uploads/jawaban/')) {
-            $oldPath = __DIR__ . '/../../public/' . $tugas['file_jawaban'];
-            if (is_file($oldPath)) {
-                @unlink($oldPath);
-            }
-        }
-
         $pengumpulanModel = new PengumpulanTugas();
         $saved = $pengumpulanModel->submitOrUpdate(
             $tugasId,
@@ -253,9 +245,20 @@ class SiswaController extends Controller
         );
 
         if ($saved) {
+            // Hapus file jawaban lama jika siswa memperbarui jawaban sebelum dinilai
+            if (!empty($tugas['file_jawaban']) && str_starts_with($tugas['file_jawaban'], 'uploads/jawaban/')) {
+                $oldPath = __DIR__ . '/../../public/' . $tugas['file_jawaban'];
+                if (is_file($oldPath)) {
+                    @unlink($oldPath);
+                }
+            }
             $this->setFlash('success', 'Jawaban untuk tugas "' . $tugas['judul'] . '" berhasil dikumpulkan!');
             session_write_close();
             $this->redirect('siswa/riwayat_tugas');
+        }
+
+        if (is_file($uploadDir . $newFileName)) {
+            @unlink($uploadDir . $newFileName);
         }
 
         $this->setFlash('error', 'Gagal menyimpan data pengumpulan ke database.');

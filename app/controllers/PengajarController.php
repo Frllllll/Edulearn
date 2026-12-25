@@ -295,6 +295,14 @@ class PengajarController extends Controller
             $this->redirect('pengajar/edit_materi&id=' . $id);
         }
 
+        $mapelModel = new Mapel();
+        $ownedMapelIds = array_column($mapelModel->getByPengajar($pengajarId), 'id');
+        if (!in_array($mapelId, array_map('intval', $ownedMapelIds), true)) {
+            $this->setFlash('error', 'Mata pelajaran tidak valid.');
+            session_write_close();
+            $this->redirect('pengajar/edit_materi&id=' . $id);
+        }
+
         $tipe = $existing['tipe'];
         $fileAtauUrl = $existing['file_atau_url'];
 
@@ -550,6 +558,14 @@ class PengajarController extends Controller
             $this->redirect('pengajar/edit_tugas&id=' . $id);
         }
         $deadline = date('Y-m-d H:i:s', $deadlineTs);
+
+        $mapelModel = new Mapel();
+        $ownedMapelIds = array_column($mapelModel->getByPengajar($pengajarId), 'id');
+        if (!in_array($mapelId, array_map('intval', $ownedMapelIds), true)) {
+            $this->setFlash('error', 'Mata pelajaran tidak valid.');
+            session_write_close();
+            $this->redirect('pengajar/edit_tugas&id=' . $id);
+        }
 
         $fileLampiran = $existing['file_lampiran'];
         if (isset($_FILES['file_soal']) && $_FILES['file_soal']['error'] === UPLOAD_ERR_OK) {

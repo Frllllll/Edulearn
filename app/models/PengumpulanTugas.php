@@ -39,19 +39,32 @@ class PengumpulanTugas
 
     public function updateNilaiByPengajar(int $id, int $pengajarId, int $nilai): bool
     {
-        $sql = "UPDATE pengumpulan_tugas pt
-                INNER JOIN tugas t ON pt.tugas_id = t.id
-                INNER JOIN mapel m ON t.mapel_id = m.id
-                SET pt.nilai = :nilai,
-                    pt.status = 'dinilai'
-                WHERE pt.id = :id AND m.pengajar_id = :pengajar_id";
-        $stmt = $this->db->prepare($sql);
-        $stmt->execute([
+        $check = $this->db->prepare("
+            SELECT pt.id
+            FROM pengumpulan_tugas pt
+            INNER JOIN tugas t ON pt.tugas_id = t.id
+            INNER JOIN mapel m ON t.mapel_id = m.id
+            WHERE pt.id = :id AND m.pengajar_id = :pengajar_id
+            LIMIT 1
+        ");
+        $check->execute([
             'id'          => $id,
             'pengajar_id' => $pengajarId,
-            'nilai'       => $nilai,
         ]);
-        return $stmt->rowCount() > 0;
+
+        if (!$check->fetch()) {
+            return false;
+        }
+
+        $sql = "UPDATE pengumpulan_tugas
+                SET nilai = :nilai,
+                    status = 'dinilai'
+                WHERE id = :id";
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute([
+            'id'    => $id,
+            'nilai' => $nilai,
+        ]);
     }
 
     // ==================== METHOD SISWA ====================

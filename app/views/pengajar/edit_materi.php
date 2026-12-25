@@ -124,7 +124,7 @@
                 <label for="deskripsi_materi">Ringkasan Materi</label>
                 <textarea id="deskripsi_materi" name="deskripsi_materi" class="form-control"><?= htmlspecialchars($materi['konten'] ?? '') ?></textarea>
               </div>
-            </div>s
+            </div>
             <div style="display: flex; gap: 12px; justify-content: flex-end;">
               <a href="index.php?page=pengajar/materi" class="btn btn-outline">Batal</a>
               <button type="submit" class="btn btn-primary">Simpan Perubahan</button>

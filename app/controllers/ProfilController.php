@@ -152,20 +152,23 @@ class ProfilController extends Controller
 
         $userModel = new User();
         $user      = $userModel->findById($userId);
-
-        // Hapus foto profil kustom sebelumnya agar folder tetap hemat ruang (foto bawaan tidak dihapus)
-        if ($user && !empty($user['avatar']) && str_starts_with($user['avatar'], 'avatars/')) {
-            $oldPath = __DIR__ . '/../../public/assets/img/' . $user['avatar'];
-            if (is_file($oldPath)) {
-                @unlink($oldPath);
-            }
-        }
+        $oldAvatar = ($user && !empty($user['avatar'])) ? $user['avatar'] : '';
 
         $dbPath = 'avatars/' . $newFileName;
         if ($userModel->updateAvatar($userId, $dbPath)) {
+            // Hapus foto profil kustom sebelumnya agar folder tetap hemat ruang (foto bawaan tidak dihapus)
+            if ($oldAvatar !== '' && $oldAvatar !== $dbPath && str_starts_with($oldAvatar, 'avatars/')) {
+                $oldPath = __DIR__ . '/../../public/assets/img/' . $oldAvatar;
+                if (is_file($oldPath)) {
+                    @unlink($oldPath);
+                }
+            }
             $_SESSION['user']['avatar'] = $dbPath;
             $this->setFlash('success', 'Foto profil berhasil diperbarui!');
         } else {
+            if (is_file($uploadDir . $newFileName)) {
+                @unlink($uploadDir . $newFileName);
+            }
             $this->setFlash('error', 'Gagal memperbarui foto profil di database.');
         }
 

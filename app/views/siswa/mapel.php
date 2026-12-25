@@ -165,7 +165,7 @@
                 <?php
                   $totalT = (int) $mp['total_tugas'];
                   $selesaiT = (int) $mp['tugas_selesai'];
-                  $persen = $totalT > 0 ? (int) round(($selesaiT / $totalT) * 100) : 100;
+                  $persen = $totalT > 0 ? (int) round(($selesaiT / $totalT) * 100) : 0;
                 ?>
                 <article class="course-card card-lift search-item">
                   <div class="course-thumb">
