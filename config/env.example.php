@@ -4,7 +4,7 @@ return [
     'APP_URL'             => 'http://localhost/Edulearn/public',
 
     // Ubah ke true jika SMTP_USER & SMTP_PASS sudah diisi dengan benar
-    'NOTIF_EMAIL_ENABLED' => false,
+    'NOTIF_EMAIL_ENABLED' => true,
 
     // Konfigurasi SMTP Email (contoh: Gmail + App Password)
     'SMTP_HOST'           => 'smtp.gmail.com',

@@ -71,8 +71,8 @@
 
         <div style="margin-top: 18px; padding: 12px; background: var(--bg); border: 1px solid var(--border); border-radius: 8px; font-size: 12.5px; color: var(--muted);">
           <strong style="color: var(--navy); display: block; margin-bottom: 4px;">Akun Uji Coba (Sandi: <code>password</code>):</strong>
-          Pengajar: <code>budi@edulearn.example</code><br>
-          Siswa: <code>farel@edulearn.example</code>
+          Pengajar: <code>koro@edulearn.example</code><br>
+          Siswa: <code>shoko@edulearn.example</code>
         </div>
 
         <p class="auth-switch">Belum punya akun? <a href="index.php?page=register">Daftar akun mu</a></p>
