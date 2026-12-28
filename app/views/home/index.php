@@ -22,6 +22,8 @@ $totalSiswaStat = !empty($overview['total_users']) && $overview['total_users'] >
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/landing.css?v=20261223c">
+  <link rel="icon" type="image/png" href="assets/img/logo-edulearn.png?v=1">
+  <link rel="apple-touch-icon" href="assets/img/logo-edulearn.png?v=1">
 </head>
 
 <body class="landing-body">
@@ -42,7 +44,7 @@ $totalSiswaStat = !empty($overview['total_users']) && $overview['total_users'] >
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
           </svg>
-          <span>+62 267 123 4567</span>
+          <span>+123456789</span>
         </a>
       </div>
 
@@ -485,7 +487,7 @@ $totalSiswaStat = !empty($overview['total_users']) && $overview['total_users'] >
           </span>
           <div>
             <h3>Hubungi Kami</h3>
-            <a href="tel:+622671234567">+62 267 123 4567</a>
+            <a href="tel:+622671234567">+123456789</a>
           </div>
         </div>
 
@@ -511,7 +513,7 @@ $totalSiswaStat = !empty($overview['total_users']) && $overview['total_users'] >
           </span>
           <div>
             <h3>Kunjungi Kami</h3>
-            <p>Jl. HS. Ronggo Waluyo, Telukjambe Timur</p>
+            <p>Jalanin Aja Dulu</p>
           </div>
         </div>
       </div>
